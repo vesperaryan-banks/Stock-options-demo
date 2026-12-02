@@ -82,13 +82,13 @@ export const AIIntelligence: React.FC<AIIntelligenceProps> = ({
   return (
     <div className="space-y-6">
       {/* Predefined Risk Parameters & Trigger Bar */}
-      <div className="bg-[#111827] border border-slate-800 rounded-xl p-5 space-y-4">
+      <div className="vesper-card rounded-xl p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg font-semibold text-slate-100">
+            <h2 className="text-lg font-semibold text-[var(--text-primary)]">
               01. AI Sentiment &amp; Automated Signal Engine ({quote.symbol})
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[var(--text-secondary)]">
               Synthesizes real-time news catalysts, options flow volume, and IV-HV spread constrained by your predefined risk parameters
             </p>
           </div>
@@ -103,16 +103,19 @@ export const AIIntelligence: React.FC<AIIntelligenceProps> = ({
                 riskTolerance,
               })
             }
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0 disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg vesper-btn-gold whitespace-nowrap shrink-0 disabled:opacity-50"
           >
             <Sparkles className="w-3.5 h-3.5" />
             {loading ? `Analyzing ${quote.symbol}...` : `Generate ${quote.symbol} AI Signal`}
           </button>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-3 border-t border-slate-800/80">
+        <div
+          style={{ borderColor: 'var(--border-hairline)' }}
+          className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-3 border-t"
+        >
           <div>
-            <label className="block text-[11px] font-medium text-slate-400 mb-1">
+            <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
               Max Risk Per Trade ($)
             </label>
             <input
@@ -122,12 +125,12 @@ export const AIIntelligence: React.FC<AIIntelligenceProps> = ({
               step={50}
               value={maxRiskDollars}
               onChange={(e) => setMaxRiskDollars(Number(e.target.value) || 500)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-mono text-slate-100 focus:outline-none focus:border-blue-500"
+              className="w-full vesper-input rounded-lg px-3 py-1.5 text-xs font-mono"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-medium text-slate-400 mb-1">
+            <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
               Min Probability of Profit (%)
             </label>
             <input
@@ -137,18 +140,18 @@ export const AIIntelligence: React.FC<AIIntelligenceProps> = ({
               step={5}
               value={minPopPercent}
               onChange={(e) => setMinPopPercent(Number(e.target.value) || 65)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-mono text-slate-100 focus:outline-none focus:border-blue-500"
+              className="w-full vesper-input rounded-lg px-3 py-1.5 text-xs font-mono"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-medium text-slate-400 mb-1">
+            <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
               Target Expiration (DTE)
             </label>
             <select
               value={preferredDte}
               onChange={(e) => setPreferredDte(Number(e.target.value))}
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-mono text-slate-100 focus:outline-none focus:border-blue-500"
+              className="w-full vesper-input rounded-lg px-3 py-1.5 text-xs font-mono"
             >
               <option value={7}>7 DTE (Weekly)</option>
               <option value={14}>14 DTE (Bi-Weekly)</option>
@@ -159,7 +162,7 @@ export const AIIntelligence: React.FC<AIIntelligenceProps> = ({
           </div>
 
           <div>
-            <label className="block text-[11px] font-medium text-slate-400 mb-1">
+            <label className="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">
               Risk Profile
             </label>
             <select
@@ -167,7 +170,7 @@ export const AIIntelligence: React.FC<AIIntelligenceProps> = ({
               onChange={(e) =>
                 setRiskTolerance(e.target.value as 'conservative' | 'balanced' | 'aggressive')
               }
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-blue-500"
+              className="w-full vesper-input rounded-lg px-3 py-1.5 text-xs"
             >
               <option value="conservative">Conservative (High PoP / Defined)</option>
               <option value="balanced">Balanced (EV Optimized)</option>
@@ -178,35 +181,42 @@ export const AIIntelligence: React.FC<AIIntelligenceProps> = ({
       </div>
 
       {error && (
-        <div className="flex items-start gap-3 p-4 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs text-rose-200">
-          <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+        <div
+          style={{
+            backgroundColor: 'var(--status-bearish-soft)',
+            borderColor: 'var(--status-bearish)',
+            color: 'var(--status-bearish)',
+          }}
+          className="flex items-start gap-3 p-4 border rounded-xl text-xs"
+        >
+          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
           <div>
-            <div className="font-semibold text-rose-300">AI Signal Generation Error</div>
-            <p className="mt-1 text-rose-200/90">{error}</p>
+            <div className="font-semibold">AI Signal Generation Error</div>
+            <p className="mt-1 opacity-90">{error}</p>
           </div>
         </div>
       )}
 
       {loading && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 bg-[#111827] border border-slate-800 rounded-xl p-6 space-y-4">
-            <div className="h-5 w-48 bg-slate-800 rounded animate-pulse" />
-            <div className="h-20 w-full bg-slate-800/70 rounded animate-pulse" />
-            <div className="h-32 w-full bg-slate-800/50 rounded animate-pulse" />
+          <div className="lg:col-span-7 vesper-card rounded-xl p-6 space-y-4">
+            <div className="h-5 w-48 bg-[var(--bg-recessed)] rounded animate-pulse" />
+            <div className="h-20 w-full bg-[var(--bg-recessed)] rounded animate-pulse" />
+            <div className="h-32 w-full bg-[var(--bg-recessed)] rounded animate-pulse" />
           </div>
-          <div className="lg:col-span-5 bg-[#111827] border border-slate-800 rounded-xl p-6 space-y-4">
-            <div className="h-5 w-44 bg-slate-800 rounded animate-pulse" />
-            <div className="h-44 w-full bg-slate-800/60 rounded animate-pulse" />
+          <div className="lg:col-span-5 vesper-card rounded-xl p-6 space-y-4">
+            <div className="h-5 w-44 bg-[var(--bg-recessed)] rounded animate-pulse" />
+            <div className="h-44 w-full bg-[var(--bg-recessed)] rounded animate-pulse" />
           </div>
         </div>
       )}
 
       {!loading && !analysis && !error && (
-        <div className="bg-[#111827] border border-slate-800 rounded-xl p-10 text-center">
-          <h3 className="text-base font-semibold text-slate-100">
+        <div className="vesper-card rounded-xl p-10 text-center">
+          <h3 className="text-base font-semibold text-[var(--text-primary)]">
             Ready to Synthesize Deep Sentiment &amp; Options Signal for {quote.symbol}
           </h3>
-          <p className="mt-2 text-xs text-slate-400 max-w-xl mx-auto leading-relaxed">
+          <p className="mt-2 text-xs text-[var(--text-secondary)] max-w-xl mx-auto leading-relaxed">
             Configure your max risk, minimum PoP, and DTE parameters above, then click &ldquo;Generate {quote.symbol} AI Signal&rdquo; to combine real-time web catalysts with live options skew and volume positioning.
           </p>
           <button
@@ -219,7 +229,7 @@ export const AIIntelligence: React.FC<AIIntelligenceProps> = ({
                 riskTolerance,
               })
             }
-            className="mt-5 inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors"
+            className="mt-5 inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg vesper-btn-gold"
           >
             <Sparkles className="w-3.5 h-3.5" />
             Run Deep AI Analysis
@@ -230,62 +240,64 @@ export const AIIntelligence: React.FC<AIIntelligenceProps> = ({
       {!loading && analysis && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left 7/12: Sentiment Intelligence & Grounded Catalysts */}
-          <div className="lg:col-span-7 bg-[#111827] border border-slate-800 rounded-xl divide-y divide-slate-800/80">
+          <div className="lg:col-span-7 vesper-card rounded-xl vesper-divide-y">
             <div className="p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 mb-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)] mb-2">
                 <span>
                   Directional Bias:{' '}
                   <strong
-                    className={
-                      analysis.directionalBias === 'Bullish'
-                        ? 'text-emerald-400'
-                        : analysis.directionalBias === 'Bearish'
-                          ? 'text-rose-400'
-                          : 'text-amber-300'
-                    }
+                    style={{
+                      color:
+                        analysis.directionalBias === 'Bullish'
+                          ? 'var(--status-bullish)'
+                          : analysis.directionalBias === 'Bearish'
+                            ? 'var(--status-bearish)'
+                            : 'var(--status-volatile)',
+                    }}
                   >
                     {analysis.directionalBias}
                   </strong>
-                  <span className="mx-2 text-slate-600">·</span>
-                  Vol Regime: <strong className="text-slate-200">{analysis.volatilityBias}</strong>
-                  <span className="mx-2 text-slate-600">·</span>
-                  Conviction: <strong className="text-slate-200">{analysis.conviction}</strong>
+                  <span className="mx-2 text-[var(--text-muted)]">·</span>
+                  Vol Regime: <strong className="text-[var(--text-primary)]">{analysis.volatilityBias}</strong>
+                  <span className="mx-2 text-[var(--text-muted)]">·</span>
+                  Conviction: <strong className="text-[var(--text-primary)]">{analysis.conviction}</strong>
                 </span>
-                <span className="font-mono text-[11px] text-slate-500">
+                <span className="font-mono text-[11px] text-[var(--text-muted)]">
                   {new Date(analysis.analyzedAt).toLocaleTimeString()}
                 </span>
               </div>
-              <h3 className="text-sm font-semibold text-slate-100">
+              <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                 02. Multi-Factor Market Sentiment &amp; Options Flow Read
               </h3>
-              <p className="mt-2 text-xs text-slate-300 leading-relaxed">{analysis.summary}</p>
+              <p className="mt-2 text-xs text-[var(--text-secondary)] leading-relaxed">{analysis.summary}</p>
             </div>
 
             {/* Factor Breakdown */}
             <div className="p-5 space-y-3">
-              <div className="text-xs font-semibold text-slate-200">Sentiment &amp; Flow Factors</div>
-              <div className="divide-y divide-slate-800/60">
+              <div className="text-xs font-semibold text-[var(--text-primary)]">Sentiment &amp; Flow Factors</div>
+              <div className="vesper-divide-y">
                 {analysis.sentimentFactors.map((f, idx) => (
                   <div key={idx} className={idx > 0 ? 'pt-3 mt-3' : ''}>
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-slate-100">{f.factor}</span>
+                      <span className="font-semibold text-[var(--text-primary)]">{f.factor}</span>
                       <span className="text-[11px] font-mono">
                         <span
-                          className={
-                            f.stance === 'Bullish'
-                              ? 'text-emerald-400'
-                              : f.stance === 'Bearish'
-                                ? 'text-rose-400'
-                                : 'text-slate-300'
-                          }
+                          style={{
+                            color:
+                              f.stance === 'Bullish'
+                                ? 'var(--status-bullish)'
+                                : f.stance === 'Bearish'
+                                  ? 'var(--status-bearish)'
+                                  : 'var(--status-neutral)',
+                          }}
                         >
                           {f.stance}
                         </span>
-                        <span className="mx-1.5 text-slate-600">·</span>
-                        <span className="text-slate-400">{f.impact} Impact</span>
+                        <span className="mx-1.5 text-[var(--text-muted)]">·</span>
+                        <span className="text-[var(--text-secondary)]">{f.impact} Impact</span>
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-slate-400 leading-relaxed">{f.detail}</p>
+                    <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">{f.detail}</p>
                   </div>
                 ))}
               </div>
@@ -293,15 +305,15 @@ export const AIIntelligence: React.FC<AIIntelligenceProps> = ({
 
             {/* Catalyst Risks & Counter-Thesis */}
             <div className="p-5 space-y-3">
-              <div className="text-xs font-semibold text-amber-300">
+              <div style={{ color: 'var(--status-volatile)' }} className="text-xs font-semibold">
                 Contrarian Counter-Thesis &amp; Catalyst Risks
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed">{analysis.counterThesis}</p>
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{analysis.counterThesis}</p>
               {analysis.catalystRisks.length > 0 && (
-                <ul className="space-y-1 text-xs text-slate-400 pt-1">
+                <ul className="space-y-1 text-xs text-[var(--text-secondary)] pt-1">
                   {analysis.catalystRisks.map((risk, i) => (
                     <li key={i} className="flex gap-2">
-                      <span className="font-mono text-slate-500">•</span>
+                      <span className="font-mono text-[var(--text-muted)]">•</span>
                       <span>{risk}</span>
                     </li>
                   ))}
@@ -309,8 +321,8 @@ export const AIIntelligence: React.FC<AIIntelligenceProps> = ({
               )}
 
               {analysis.groundingSources.length > 0 && (
-                <div className="pt-3 border-t border-slate-800/60">
-                  <div className="text-[11px] font-medium text-slate-400 mb-1.5">
+                <div style={{ borderColor: 'var(--border-hairline)' }} className="pt-3 border-t">
+                  <div className="text-[11px] font-medium text-[var(--text-secondary)] mb-1.5">
                     Live Web Grounding Sources
                   </div>
                   <div className="flex flex-wrap gap-x-4 gap-y-1">
@@ -320,7 +332,8 @@ export const AIIntelligence: React.FC<AIIntelligenceProps> = ({
                         href={src.uri}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] text-blue-400 hover:text-blue-300 hover:underline"
+                        style={{ color: 'var(--accent-gold)' }}
+                        className="inline-flex items-center gap-1 text-[11px] hover:underline"
                       >
                         {src.title}
                         <ExternalLink className="w-3 h-3" />
@@ -334,61 +347,61 @@ export const AIIntelligence: React.FC<AIIntelligenceProps> = ({
 
           {/* Right 5/12: Automated Trading Signal & Webhook Execution Payload */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="bg-[#111827] border border-slate-800 rounded-xl divide-y divide-slate-800/80">
+            <div className="vesper-card rounded-xl vesper-divide-y">
               <div className="p-5">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-slate-100">
+                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                     03. Automated Trade Signal Ticket
                   </h3>
-                  <span className="text-xs font-mono text-blue-400">
+                  <span style={{ color: 'var(--accent-gold)' }} className="text-xs font-mono font-semibold">
                     {analysis.automationSignal.orderType}
                   </span>
                 </div>
-                <div className="mt-2 text-base font-semibold text-emerald-400">
+                <div style={{ color: 'var(--status-bullish)' }} className="mt-2 text-base font-semibold">
                   {analysis.recommendedTrade.strategyName}
                 </div>
-                <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">
+                <p className="mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">
                   {analysis.recommendedTrade.thesis}
                 </p>
               </div>
 
               <div className="p-5 space-y-2.5 text-xs">
                 <div className="flex justify-between gap-3">
-                  <span className="text-slate-400">Entry Spot Zone</span>
-                  <span className="font-mono text-slate-100 text-right">
+                  <span className="text-[var(--text-secondary)]">Entry Spot Zone</span>
+                  <span className="font-mono text-[var(--text-primary)] text-right">
                     {analysis.recommendedTrade.entryUnderlyingZone}
                   </span>
                 </div>
                 <div className="flex justify-between gap-3">
-                  <span className="text-slate-400">Option Order Limit</span>
-                  <span className="font-mono text-slate-100 text-right">
+                  <span className="text-[var(--text-secondary)]">Option Order Limit</span>
+                  <span className="font-mono text-[var(--text-primary)] text-right">
                     {analysis.recommendedTrade.entryOptionLimit}
                   </span>
                 </div>
                 <div className="flex justify-between gap-3">
-                  <span className="text-slate-400">Profit Target Exit</span>
-                  <span className="font-mono text-emerald-400 text-right">
+                  <span className="text-[var(--text-secondary)]">Profit Target Exit</span>
+                  <span style={{ color: 'var(--status-bullish)' }} className="font-mono text-right">
                     {analysis.recommendedTrade.profitTargetRule}
                   </span>
                 </div>
                 <div className="flex justify-between gap-3">
-                  <span className="text-slate-400">Hard Stop-Loss</span>
-                  <span className="font-mono text-rose-400 text-right">
+                  <span className="text-[var(--text-secondary)]">Hard Stop-Loss</span>
+                  <span style={{ color: 'var(--status-bearish)' }} className="font-mono text-right">
                     {analysis.recommendedTrade.stopLossRule}
                   </span>
                 </div>
                 <div className="flex justify-between gap-3">
-                  <span className="text-slate-400">Time Stop</span>
-                  <span className="font-mono text-amber-300 text-right">
+                  <span className="text-[var(--text-secondary)]">Time Stop</span>
+                  <span style={{ color: 'var(--status-volatile)' }} className="font-mono text-right">
                     {analysis.recommendedTrade.timeStopRule}
                   </span>
                 </div>
-                <div className="pt-2 border-t border-slate-800/60 text-[11px] text-slate-400">
+                <div style={{ borderColor: 'var(--border-hairline)' }} className="pt-2 border-t text-[11px] text-[var(--text-secondary)]">
                   Risk Note: {analysis.recommendedTrade.maxRiskNote}
                 </div>
               </div>
 
-              <div className="p-4 bg-slate-900/40">
+              <div style={{ backgroundColor: 'var(--bg-recessed)' }} className="p-4">
                 <button
                   type="button"
                   onClick={() =>
@@ -397,7 +410,7 @@ export const AIIntelligence: React.FC<AIIntelligenceProps> = ({
                       analysis.automationSignal.legs
                     )
                   }
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg vesper-btn-gold"
                 >
                   Inspect Legs &amp; Loss Anatomy in Options Lab
                   <ArrowUpRight className="w-4 h-4" />
@@ -406,36 +419,53 @@ export const AIIntelligence: React.FC<AIIntelligenceProps> = ({
             </div>
 
             {/* Webhook JSON Payload */}
-            <div className="bg-[#111827] border border-slate-800 rounded-xl overflow-hidden">
-              <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800">
-                <span className="text-xs font-semibold text-slate-200">
+            <div className="vesper-card rounded-xl overflow-hidden">
+              <div
+                style={{ borderColor: 'var(--border-hairline)' }}
+                className="flex items-center justify-between px-4 py-3 border-b"
+              >
+                <span className="text-xs font-semibold text-[var(--text-primary)]">
                   Automated Execution Webhook JSON
                 </span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={handleCopyPayload}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded vesper-btn-outline"
                   >
-                    {copiedPayload ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                    {copiedPayload ? (
+                      <Check style={{ color: 'var(--status-bullish)' }} className="w-3 h-3" />
+                    ) : (
+                      <Copy className="w-3 h-3" />
+                    )}
                     {copiedPayload ? 'Copied' : 'Copy'}
                   </button>
                   <button
                     type="button"
                     onClick={handleTestWebhook}
                     disabled={dispatching}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-blue-300 hover:text-white bg-blue-600/20 hover:bg-blue-600 border border-blue-500/30 rounded transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded vesper-btn-inspect"
                   >
                     <Send className="w-3 h-3" />
                     Test Dispatch
                   </button>
                 </div>
               </div>
-              <pre className="p-4 text-[11px] font-mono text-slate-300 overflow-x-auto max-h-64 leading-relaxed bg-slate-950/60">
+              <pre
+                style={{ backgroundColor: 'var(--bg-code)' }}
+                className="p-4 text-[11px] font-mono text-[var(--text-primary)] overflow-x-auto max-h-64 leading-relaxed"
+              >
                 {JSON.stringify(analysis.automationSignal, null, 2)}
               </pre>
               {dispatchResult && (
-                <div className="px-4 py-2 bg-emerald-500/10 border-t border-emerald-500/30 text-[11px] font-mono text-emerald-300">
+                <div
+                  style={{
+                    backgroundColor: 'var(--status-bullish-soft)',
+                    borderColor: 'var(--status-bullish)',
+                    color: 'var(--status-bullish)',
+                  }}
+                  className="px-4 py-2 border-t text-[11px] font-mono"
+                >
                   {dispatchResult}
                 </div>
               )}

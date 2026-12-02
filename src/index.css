@@ -1,30 +1,213 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 @layer base {
-  :root {
+  :root,
+  [data-theme="dark"] {
     --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    color-scheme: dark;
+    --bg-canvas: #0B0F19;
+    --bg-header: rgba(11, 15, 25, 0.94);
+    --bg-toolbar: #0F1422;
+    --bg-surface: #121826;
+    --bg-recessed: #0E1320;
+    --bg-input: #0B101B;
+    --bg-hover: rgba(255, 255, 255, 0.035);
+    --bg-active-row: rgba(212, 175, 55, 0.09);
+    --bg-code: #080C15;
+    --bg-banner: linear-gradient(125deg, #090D17 0%, #121826 55%, #0D1320 100%);
+
+    --border-hairline: rgba(148, 163, 184, 0.16);
+    --border-subtle: rgba(148, 163, 184, 0.10);
+    --border-gold: rgba(212, 175, 55, 0.34);
+
+    --text-primary: #F5F7FA;
+    --text-secondary: #8F9CAE;
+    --text-muted: #64748B;
+
+    --accent-gold: #D4AF37;
+    --accent-champagne: #E2C384;
+    --accent-info: #38BDF8;
+
+    --btn-gold-bg: linear-gradient(135deg, #9A7D46 0%, #C5A059 48%, #D4AF37 100%);
+    --btn-gold-hover: linear-gradient(135deg, #AA8A4E 0%, #D4AF37 50%, #E2C384 100%);
+    --btn-gold-text: #0B0F19;
+
+    --btn-inspect-bg: transparent;
+    --btn-inspect-border: rgba(212, 175, 55, 0.38);
+    --btn-inspect-text: #E2C384;
+
+    --status-bullish: #10B981;
+    --status-bullish-soft: rgba(16, 185, 129, 0.13);
+    --status-bearish: #FB7185;
+    --status-bearish-soft: rgba(251, 113, 133, 0.14);
+    --status-volatile: #E2C384;
+    --status-volatile-soft: rgba(212, 175, 55, 0.14);
+    --status-neutral: #94A3B8;
+
+    --chart-grid: rgba(148, 163, 184, 0.11);
+    --chart-zero: rgba(226, 232, 240, 0.45);
+    --chart-density: rgba(212, 175, 55, 0.12);
+    --chart-spot: #E2C384;
+    --chart-tzero: #38BDF8;
+    --chart-tmid: #D4AF37;
+
+    --scrollbar-track: #0B0F19;
+    --scrollbar-thumb: #1E293B;
+    --scrollbar-thumb-hover: #334155;
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+    --bg-canvas: #FAFAF9;
+    --bg-header: rgba(255, 255, 255, 0.94);
+    --bg-toolbar: #F3F4F6;
+    --bg-surface: #FFFFFF;
+    --bg-recessed: #F3F4F6;
+    --bg-input: #FFFFFF;
+    --bg-hover: #F8FAFC;
+    --bg-active-row: rgba(140, 109, 49, 0.08);
+    --bg-code: #F8FAFC;
+    --bg-banner: linear-gradient(125deg, #FFFFFF 0%, #F7F5F0 55%, #F3F4F6 100%);
+
+    --border-hairline: #E2E8F0;
+    --border-subtle: #EDF2F7;
+    --border-gold: rgba(140, 109, 49, 0.36);
+
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+
+    --accent-gold: #8C6D31;
+    --accent-champagne: #B59453;
+    --accent-info: #0284C7;
+
+    --btn-gold-bg: linear-gradient(135deg, #8C6D31 0%, #A38240 52%, #B59453 100%);
+    --btn-gold-hover: linear-gradient(135deg, #7A5D27 0%, #937334 52%, #A68443 100%);
+    --btn-gold-text: #FFFFFF;
+
+    --btn-inspect-bg: #FFFFFF;
+    --btn-inspect-border: #CBD5E1;
+    --btn-inspect-text: #0F172A;
+
+    --status-bullish: #047857;
+    --status-bullish-soft: rgba(4, 120, 87, 0.10);
+    --status-bearish: #9F1239;
+    --status-bearish-soft: rgba(159, 18, 57, 0.10);
+    --status-volatile: #B45309;
+    --status-volatile-soft: rgba(180, 83, 9, 0.10);
+    --status-neutral: #475569;
+
+    --chart-grid: rgba(15, 23, 42, 0.08);
+    --chart-zero: rgba(15, 23, 42, 0.35);
+    --chart-density: rgba(140, 109, 49, 0.10);
+    --chart-spot: #0F172A;
+    --chart-tzero: #0284C7;
+    --chart-tmid: #B45309;
+
+    --scrollbar-track: #F3F4F6;
+    --scrollbar-thumb: #CBD5E1;
+    --scrollbar-thumb-hover: #94A3B8;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #0B1120;
-    color: #F1F5F9;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
   }
 
-  .font-mono, .tabular-nums {
+  .font-mono,
+  .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
 
   .font-mono {
     font-family: var(--font-mono);
   }
+}
+
+/* Semantic Surfaces & Controls */
+.vesper-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.vesper-recessed {
+  background-color: var(--bg-recessed);
+  border: 1px solid var(--border-hairline);
+}
+
+.vesper-input {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+}
+
+.vesper-input:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+}
+
+.vesper-btn-gold {
+  background: var(--btn-gold-bg);
+  color: var(--btn-gold-text);
+  border: 1px solid transparent;
+  transition: filter 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vesper-btn-gold:hover:not(:disabled) {
+  background: var(--btn-gold-hover);
+}
+
+.vesper-btn-outline {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.vesper-btn-outline:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+  border-color: var(--border-gold);
+}
+
+.vesper-btn-inspect {
+  background: var(--btn-inspect-bg);
+  border: 1px solid var(--btn-inspect-border);
+  color: var(--btn-inspect-text);
+  transition: all 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vesper-btn-inspect:hover {
+  background: var(--btn-gold-bg);
+  border-color: transparent;
+  color: var(--btn-gold-text);
+}
+
+.vesper-row-hover:hover {
+  background-color: var(--bg-hover);
+}
+
+.vesper-divider {
+  border-color: var(--border-hairline);
+}
+
+.vesper-divide-y > :not(:last-child) {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.vesper-divide-x > :not(:last-child) {
+  border-right: 1px solid var(--border-hairline);
 }
 
 /* Custom sleek scrollbar for dense financial grids */
@@ -34,14 +217,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B1120;
+  background: var(--scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
+  background: var(--scrollbar-thumb);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: var(--scrollbar-thumb-hover);
 }

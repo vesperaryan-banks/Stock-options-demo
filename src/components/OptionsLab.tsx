@@ -275,6 +275,13 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
     })}`;
   };
 
+  const getBiasColor = (bias: string) => {
+    if (bias === 'Bullish') return 'var(--status-bullish)';
+    if (bias === 'Bearish') return 'var(--status-bearish)';
+    if (bias === 'Volatile') return 'var(--status-volatile)';
+    return 'var(--status-neutral)';
+  };
+
   // Price & Technical Context Mini-SVG (last 45 daily candles)
   const priceSpark = useMemo(() => {
     const recent = candles.slice(-45);
@@ -389,7 +396,6 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
       ].join('\n');
     }
 
-    // Default: Plain-Text Verified Order Ticket
     return buildOrderTicketText(quote, meta.name, legs, evaluation, probabilityAudit);
   }, [copyTab, quote, meta, activePreset, probabilityAudit, evaluation, legs, maxDte]);
 
@@ -405,24 +411,27 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold text-slate-100">
+            <h2 className="text-lg font-semibold text-[var(--text-primary)]">
               01. Strategy Mechanics &amp; Multi-Leg Builder
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[var(--text-secondary)]">
               Read the mechanics before anyone&apos;s opinion · 22 structures with live probability verification &amp; copy-paste execution
             </p>
           </div>
-          <div className="text-xs text-slate-400">
+          <div className="text-xs text-[var(--text-secondary)]">
             <span>{meta.category}</span>
-            <span className="mx-2 text-slate-600">·</span>
+            <span className="mx-2 text-[var(--text-muted)]">·</span>
             <span>Bias: {meta.bias}</span>
-            <span className="mx-2 text-slate-600">·</span>
+            <span className="mx-2 text-[var(--text-muted)]">·</span>
             <span>Ideal Regime: {meta.idealIvRegime}</span>
           </div>
         </div>
 
-        <div className="bg-[#111827] border border-slate-800 rounded-xl p-2.5 space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+        <div className="vesper-card rounded-xl p-2.5 space-y-2.5">
+          <div
+            style={{ borderColor: 'var(--border-hairline)' }}
+            className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b"
+          >
             <div className="flex flex-wrap items-center gap-1">
               {CATEGORIES.map((cat) => (
                 <button
@@ -431,15 +440,15 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                   onClick={() => setCategoryFilter(cat)}
                   className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                     categoryFilter === cat
-                      ? 'bg-slate-800 text-slate-100'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'bg-[var(--bg-recessed)] text-[var(--text-primary)] border border-[var(--border-gold)] font-semibold'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   {cat}
                 </button>
               ))}
             </div>
-            <span className="text-[11px] font-mono text-slate-500">
+            <span className="text-[11px] font-mono text-[var(--text-muted)]">
               {visiblePresets.length} structures
             </span>
           </div>
@@ -459,8 +468,8 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                   }}
                   className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                     isActive
-                      ? 'bg-blue-600 text-white'
-                      : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/70'
+                      ? 'vesper-btn-gold font-semibold'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-recessed)]'
                   }`}
                 >
                   {tpl.name}
@@ -472,116 +481,129 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
       </div>
 
       {/* Key Risk Parameters KPI Row */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 bg-[#111827] border border-slate-800 rounded-xl divide-y sm:divide-y-0 sm:divide-x divide-slate-800/80">
+      <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 vesper-card rounded-xl vesper-divide-x">
         <div className="p-4">
-          <div className="text-xs text-slate-400">Min. Investment</div>
-          <div className="mt-1 text-base font-mono font-semibold tabular-nums text-sky-300">
+          <div className="text-xs text-[var(--text-secondary)]">Min. Investment</div>
+          <div style={{ color: 'var(--accent-gold)' }} className="mt-1 text-base font-mono font-semibold tabular-nums">
             ${evaluation.minInvestment.toLocaleString()}
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5 truncate">
+          <div className="text-[11px] text-[var(--text-muted)] mt-0.5 truncate">
             {evaluation.investmentType}
           </div>
         </div>
 
         <div className="p-4">
-          <div className="text-xs text-slate-400">
+          <div className="text-xs text-[var(--text-secondary)]">
             {evaluation.netCashflowTotal >= 0 ? 'Net Credit' : 'Net Debit'}
           </div>
           <div
-            className={`mt-1 text-base font-mono font-semibold tabular-nums ${
-              evaluation.netCashflowTotal >= 0 ? 'text-emerald-400' : 'text-slate-100'
-            }`}
+            style={{
+              color:
+                evaluation.netCashflowTotal >= 0
+                  ? 'var(--status-bullish)'
+                  : 'var(--text-primary)',
+            }}
+            className="mt-1 text-base font-mono font-semibold tabular-nums"
           >
             {formatMoney(evaluation.netCashflowTotal)}
           </div>
-          <div className="text-[11px] font-mono text-slate-500 mt-0.5">
+          <div className="text-[11px] font-mono text-[var(--text-muted)] mt-0.5">
             ${Math.abs(evaluation.netCashflowPerShare).toFixed(2)}/sh
           </div>
         </div>
 
         <div className="p-4">
-          <div className="text-xs text-slate-400">Max Profit</div>
-          <div className="mt-1 text-base font-mono font-semibold tabular-nums text-emerald-400">
+          <div className="text-xs text-[var(--text-secondary)]">Max Profit</div>
+          <div style={{ color: 'var(--status-bullish)' }} className="mt-1 text-base font-mono font-semibold tabular-nums">
             {formatMoney(evaluation.maxProfit, 'Unlimited')}
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">
+          <div className="text-[11px] text-[var(--text-muted)] mt-0.5 tabular-nums">
             {evaluation.maxRoiPct !== null ? `${evaluation.maxRoiPct}% max ROI` : 'Uncapped'}
           </div>
         </div>
 
         <div className="p-4">
-          <div className="text-xs text-slate-400">Max Loss</div>
-          <div className="mt-1 text-base font-mono font-semibold tabular-nums text-rose-400">
+          <div className="text-xs text-[var(--text-secondary)]">Max Loss</div>
+          <div style={{ color: 'var(--status-bearish)' }} className="mt-1 text-base font-mono font-semibold tabular-nums">
             {formatMoney(evaluation.maxLoss, 'Uncapped')}
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">
+          <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
             {evaluation.maxLoss === null ? 'Tail risk alert' : 'Capital at risk'}
           </div>
         </div>
 
         <div className="p-4">
-          <div className="text-xs text-slate-400">Breakeven(s)</div>
-          <div className="mt-1 text-sm font-mono font-semibold tabular-nums text-amber-300 truncate">
+          <div className="text-xs text-[var(--text-secondary)]">Breakeven(s)</div>
+          <div style={{ color: 'var(--status-volatile)' }} className="mt-1 text-sm font-mono font-semibold tabular-nums truncate">
             {evaluation.breakevens.length
               ? evaluation.breakevens.map((b) => `$${b.toFixed(2)}`).join(' / ')
               : 'None'}
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">At expiration</div>
+          <div className="text-[11px] text-[var(--text-muted)] mt-0.5">At expiration</div>
         </div>
 
         <div className="p-4">
-          <div className="text-xs text-slate-400">Prob. of Profit</div>
-          <div className="mt-1 text-base font-mono font-semibold tabular-nums text-slate-100">
+          <div className="text-xs text-[var(--text-secondary)]">Prob. of Profit</div>
+          <div className="mt-1 text-base font-mono font-semibold tabular-nums text-[var(--text-primary)]">
             {evaluation.pop.toFixed(1)}%
           </div>
-          <div className="text-[11px] font-mono text-slate-500 mt-0.5">
+          <div className="text-[11px] font-mono text-[var(--text-muted)] mt-0.5 tabular-nums">
             EV: {formatMoney(evaluation.expectedValue)}
           </div>
         </div>
 
         <div className="p-4">
-          <div className="text-xs text-slate-400">Reward / Risk</div>
-          <div className="mt-1 text-base font-mono font-semibold tabular-nums text-slate-100">
+          <div className="text-xs text-[var(--text-secondary)]">Reward / Risk</div>
+          <div className="mt-1 text-base font-mono font-semibold tabular-nums text-[var(--text-primary)]">
             {evaluation.riskRewardRatio !== null ? `${evaluation.riskRewardRatio}x` : 'Asymmetric'}
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">Max profit / risk</div>
+          <div className="text-[11px] text-[var(--text-muted)] mt-0.5">Max profit / risk</div>
         </div>
 
         <div className="p-4">
-          <div className="text-xs text-slate-400">Net Greeks (100sh)</div>
-          <div className="mt-1 text-xs font-mono tabular-nums text-slate-200 space-y-0.5">
+          <div className="text-xs text-[var(--text-secondary)]">Net Greeks (100sh)</div>
+          <div className="mt-1 text-xs font-mono tabular-nums text-[var(--text-primary)] space-y-0.5">
             <div className="flex justify-between">
-              <span className="text-slate-500">Δ {evaluation.netDelta}</span>
-              <span className={evaluation.netTheta >= 0 ? 'text-emerald-400' : 'text-rose-400'}>
+              <span className="text-[var(--text-secondary)]">Δ {evaluation.netDelta}</span>
+              <span
+                style={{
+                  color:
+                    evaluation.netTheta >= 0
+                      ? 'var(--status-bullish)'
+                      : 'var(--status-bearish)',
+                }}
+              >
                 Θ {evaluation.netTheta >= 0 ? `+${evaluation.netTheta}` : evaluation.netTheta}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-slate-500">Γ {evaluation.netGamma}</span>
-              <span className="text-slate-300">ν {evaluation.netVega}</span>
+              <span className="text-[var(--text-secondary)]">Γ {evaluation.netGamma}</span>
+              <span className="text-[var(--text-primary)]">ν {evaluation.netVega}</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Pre-Trade Probability Verdict & Quick Copy Bar */}
-      <div className="bg-[#111827] border border-slate-800 rounded-xl px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="vesper-card rounded-xl px-5 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
           <span
-            className={`font-mono font-semibold ${
-              probabilityAudit.verdict === 'HIGH-PROBABILITY CONFIRMED'
-                ? 'text-emerald-400'
-                : probabilityAudit.verdict === 'CONDITIONAL — REVIEW CAUTIONS'
-                  ? 'text-amber-300'
-                  : 'text-rose-400'
-            }`}
+            style={{
+              color:
+                probabilityAudit.verdict === 'HIGH-PROBABILITY CONFIRMED'
+                  ? 'var(--status-bullish)'
+                  : probabilityAudit.verdict === 'CONDITIONAL — REVIEW CAUTIONS'
+                    ? 'var(--status-volatile)'
+                    : 'var(--status-bearish)',
+            }}
+            className="font-mono font-semibold tabular-nums"
           >
             {probabilityAudit.verdict} ({probabilityAudit.passedCount}/{probabilityAudit.totalCount})
           </span>
-          <span className="text-slate-600">·</span>
-          <span className="text-slate-300">
+          <span className="text-[var(--text-muted)]">·</span>
+          <span className="text-[var(--text-secondary)]">
             Primary Loss Risk:{' '}
-            <strong className="text-slate-100 font-medium">
+            <strong className="text-[var(--text-primary)] font-medium">
               {evaluation.failureModes[0]?.title ?? 'Defined spread risk'}
             </strong>
           </span>
@@ -590,10 +612,10 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
         <button
           type="button"
           onClick={handleCopyTicket}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg vesper-btn-gold whitespace-nowrap shrink-0"
         >
           {copiedTicket ? (
-            <Check className="w-3.5 h-3.5 text-emerald-200" />
+            <Check className="w-3.5 h-3.5" />
           ) : (
             <Copy className="w-3.5 h-3.5" />
           )}
@@ -616,24 +638,27 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
           />
 
           {/* Editable Multi-Leg Structure Table */}
-          <div className="bg-[#111827] border border-slate-800 rounded-xl overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-800/80">
+          <div className="vesper-card rounded-xl overflow-hidden">
+            <div
+              style={{ borderColor: 'var(--border-hairline)' }}
+              className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b"
+            >
               <div>
-                <h3 className="text-sm font-semibold text-slate-100">
+                <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                   03. Active Legs &amp; Quick Strike Nudge
                 </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                   Scale contract size or nudge strikes by 1 step to tune PoP and breakevens
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <div className="flex items-center gap-1 p-0.5 bg-slate-900 border border-slate-800 rounded-lg">
+                <div className="flex items-center gap-1 p-0.5 vesper-recessed rounded-lg">
                   {[1, 2, 5, 10].map((mult) => (
                     <button
                       key={mult}
                       type="button"
                       onClick={() => handleScaleAllLegs(mult)}
-                      className="px-2 py-1 text-[11px] font-mono text-slate-300 hover:text-white hover:bg-slate-800 rounded transition-colors"
+                      className="px-2 py-1 text-[11px] font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded transition-colors"
                     >
                       {mult}x
                     </button>
@@ -642,7 +667,7 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                 <button
                   type="button"
                   onClick={onOpenChain}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg vesper-btn-outline whitespace-nowrap shrink-0"
                 >
                   <ArrowRightLeft className="w-3.5 h-3.5" />
                   Chain
@@ -650,7 +675,7 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                 <button
                   type="button"
                   onClick={handleAddLeg}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg vesper-btn-gold whitespace-nowrap shrink-0"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add Leg
@@ -661,7 +686,10 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-800/80 text-[11px] font-medium text-slate-400 bg-slate-900/40">
+                  <tr
+                    style={{ backgroundColor: 'var(--bg-recessed)', borderColor: 'var(--border-hairline)' }}
+                    className="border-b text-[11px] font-medium text-[var(--text-secondary)]"
+                  >
                     <th className="py-2.5 px-4">Side</th>
                     <th className="py-2.5 px-2">Type</th>
                     <th className="py-2.5 px-2">Expiration</th>
@@ -673,10 +701,10 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                     <th className="py-2.5 px-4 text-right">Del</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/70 text-xs font-mono tabular-nums">
+                <tbody className="vesper-divide-y text-xs font-mono tabular-nums">
                   {legs.length === 0 ? (
                     <tr>
-                      <td colSpan={9} className="py-8 text-center text-slate-400 font-sans">
+                      <td colSpan={9} className="py-8 text-center text-[var(--text-secondary)] font-sans">
                         No option legs configured. Select a preset above or click &ldquo;Add Leg&rdquo;.
                       </td>
                     </tr>
@@ -691,7 +719,7 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                       const signedTheta = (leg.action === 'buy' ? 1 : -1) * leg.theta * leg.qty;
 
                       return (
-                        <tr key={leg.id} className="hover:bg-slate-800/40 transition-colors">
+                        <tr key={leg.id} className="vesper-row-hover transition-colors">
                           <td className="py-2 px-4">
                             <button
                               type="button"
@@ -700,11 +728,20 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                                   action: leg.action === 'buy' ? 'sell' : 'buy',
                                 })
                               }
-                              className={`px-2 py-1 rounded text-[11px] font-sans font-semibold transition-colors ${
+                              style={
                                 leg.action === 'buy'
-                                  ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                                  : 'bg-rose-500/15 text-rose-300 border border-rose-500/30'
-                              }`}
+                                  ? {
+                                      backgroundColor: 'var(--status-bullish-soft)',
+                                      color: 'var(--status-bullish)',
+                                      borderColor: 'var(--status-bullish)',
+                                    }
+                                  : {
+                                      backgroundColor: 'var(--status-bearish-soft)',
+                                      color: 'var(--status-bearish)',
+                                      borderColor: 'var(--status-bearish)',
+                                    }
+                              }
+                              className="px-2 py-1 rounded text-[11px] font-sans font-semibold border transition-colors"
                             >
                               {leg.action === 'buy' ? 'Buy' : 'Sell'}
                             </button>
@@ -717,7 +754,7 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                                   type: e.target.value as 'call' | 'put',
                                 })
                               }
-                              className="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-slate-200 font-sans text-xs focus:outline-none focus:border-blue-500"
+                              className="vesper-input rounded px-2 py-1 font-sans text-xs"
                             >
                               <option value="call">Call</option>
                               <option value="put">Put</option>
@@ -729,7 +766,7 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                               onChange={(e) =>
                                 handleLegChange(idx, { expiration: e.target.value })
                               }
-                              className="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-slate-200 text-xs focus:outline-none focus:border-blue-500"
+                              className="vesper-input rounded px-2 py-1 text-xs"
                             >
                               {expirations.map((exp) => (
                                 <option key={exp.date} value={exp.date}>
@@ -744,7 +781,7 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                                 type="button"
                                 onClick={() => handleNudgeStrike(idx, -1)}
                                 title="Lower strike by 1 increment"
-                                className="p-1 bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded text-slate-400 hover:text-white"
+                                className="p-1 vesper-btn-outline rounded"
                               >
                                 <Minus className="w-3 h-3" />
                               </button>
@@ -753,7 +790,7 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                                 onChange={(e) =>
                                   handleLegChange(idx, { strike: Number(e.target.value) })
                                 }
-                                className="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-slate-100 font-semibold text-xs focus:outline-none focus:border-blue-500"
+                                className="vesper-input rounded px-2 py-1 font-semibold text-xs"
                               >
                                 {strikes.map((k) => (
                                   <option key={k} value={k}>
@@ -765,7 +802,7 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                                 type="button"
                                 onClick={() => handleNudgeStrike(idx, 1)}
                                 title="Raise strike by 1 increment"
-                                className="p-1 bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded text-slate-400 hover:text-white"
+                                className="p-1 vesper-btn-outline rounded"
                               >
                                 <Plus className="w-3 h-3" />
                               </button>
@@ -780,19 +817,23 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                               onChange={(e) =>
                                 handleLegChange(idx, { qty: Number(e.target.value) || 1 })
                               }
-                              className="w-12 bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-right text-slate-100 text-xs focus:outline-none focus:border-blue-500"
+                              className="w-12 vesper-input rounded px-1.5 py-1 text-right text-xs"
                             />
                           </td>
-                          <td className="py-2 px-2 text-right text-slate-200">
+                          <td className="py-2 px-2 text-right text-[var(--text-primary)]">
                             ${leg.price.toFixed(2)}
                           </td>
-                          <td className="py-2 px-2 text-right text-slate-300">
+                          <td className="py-2 px-2 text-right text-[var(--text-secondary)]">
                             {signedDelta >= 0 ? `+${signedDelta.toFixed(2)}` : signedDelta.toFixed(2)}
                           </td>
                           <td
-                            className={`py-2 px-2 text-right ${
-                              signedTheta >= 0 ? 'text-emerald-400' : 'text-rose-400'
-                            }`}
+                            style={{
+                              color:
+                                signedTheta >= 0
+                                  ? 'var(--status-bullish)'
+                                  : 'var(--status-bearish)',
+                            }}
+                            className="py-2 px-2 text-right"
                           >
                             {signedTheta >= 0 ? `+${signedTheta.toFixed(2)}` : signedTheta.toFixed(2)}
                           </td>
@@ -801,7 +842,7 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                               type="button"
                               onClick={() => handleRemoveLeg(idx)}
                               aria-label="Remove leg"
-                              className="p-1.5 text-slate-500 hover:text-rose-400 transition-colors"
+                              className="p-1.5 text-[var(--text-muted)] hover:text-[var(--status-bearish)] transition-colors"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -816,18 +857,21 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
           </div>
 
           {/* Copy-and-Paste Execution Package */}
-          <div className="bg-[#111827] border border-slate-800 rounded-xl overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-800/80">
+          <div className="vesper-card rounded-xl overflow-hidden">
+            <div
+              style={{ borderColor: 'var(--border-hairline)' }}
+              className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b"
+            >
               <div>
-                <h3 className="text-sm font-semibold text-slate-100">
+                <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                   04. Copy-and-Paste Execution Package
                 </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                   Complete broker order sheet, OCC symbols, stop/target rules, and bot webhook JSON ready to copy
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1 p-0.5 bg-slate-900 border border-slate-800 rounded-lg">
+                <div className="flex items-center gap-1 p-0.5 vesper-recessed rounded-lg">
                   {([
                     ['ticket', 'Order Ticket'],
                     ['webhook', 'Webhook JSON'],
@@ -839,8 +883,8 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                       onClick={() => setCopyTab(key)}
                       className={`px-2.5 py-1 text-[11px] font-medium rounded transition-colors whitespace-nowrap shrink-0 ${
                         copyTab === key
-                          ? 'bg-slate-800 text-slate-100'
-                          : 'text-slate-400 hover:text-slate-200'
+                          ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-gold)] font-semibold'
+                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                       }`}
                     >
                       {label}
@@ -850,10 +894,10 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                 <button
                   type="button"
                   onClick={handleCopyTicket}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg vesper-btn-gold whitespace-nowrap shrink-0"
                 >
                   {copiedTicket ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-200" />
+                    <Check className="w-3.5 h-3.5" />
                   ) : (
                     <Copy className="w-3.5 h-3.5" />
                   )}
@@ -861,7 +905,10 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                 </button>
               </div>
             </div>
-            <pre className="p-4 text-[11px] font-mono text-slate-200 bg-slate-950/70 overflow-x-auto leading-relaxed">
+            <pre
+              style={{ backgroundColor: 'var(--bg-code)' }}
+              className="p-4 text-[11px] font-mono text-[var(--text-primary)] overflow-x-auto leading-relaxed"
+            >
               {copyPayloadText}
             </pre>
           </div>
@@ -870,51 +917,55 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
         {/* Right Column (5/12): Live High-Probability Verification + Price Context + Loss Anatomy */}
         <div className="xl:col-span-5 space-y-6">
           {/* Live Automated High-Probability Audit */}
-          <div className="bg-[#111827] border border-slate-800 rounded-xl divide-y divide-slate-800/80">
+          <div className="vesper-card rounded-xl vesper-divide-y">
             <div className="p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold text-slate-100">
+                <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                   05. Live High-Probability Audit
                 </h3>
                 <span
-                  className={`text-xs font-mono font-semibold ${
-                    probabilityAudit.verdict === 'HIGH-PROBABILITY CONFIRMED'
-                      ? 'text-emerald-400'
-                      : probabilityAudit.verdict === 'CONDITIONAL — REVIEW CAUTIONS'
-                        ? 'text-amber-300'
-                        : 'text-rose-400'
-                  }`}
+                  style={{
+                    color:
+                      probabilityAudit.verdict === 'HIGH-PROBABILITY CONFIRMED'
+                        ? 'var(--status-bullish)'
+                        : probabilityAudit.verdict === 'CONDITIONAL — REVIEW CAUTIONS'
+                          ? 'var(--status-volatile)'
+                          : 'var(--status-bearish)',
+                  }}
+                  className="text-xs font-mono font-semibold"
                 >
                   {probabilityAudit.verdict}
                 </span>
               </div>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-[var(--text-secondary)] mt-1">
                 Automated pre-trade verification across your active legs ({probabilityAudit.passedCount}/{probabilityAudit.totalCount} mechanics checks passed)
               </p>
             </div>
 
-            <div className="p-5 space-y-3.5 divide-y divide-slate-800/60">
+            <div className="p-5 space-y-3.5 vesper-divide-y">
               {probabilityAudit.items.map((item, idx) => (
                 <div key={item.id} className={idx > 0 ? 'pt-3.5' : ''}>
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold text-slate-100">{item.label}</span>
+                    <span className="font-semibold text-[var(--text-primary)]">{item.label}</span>
                     <span
-                      className={`font-mono text-[11px] font-semibold uppercase ${
-                        item.status === 'pass'
-                          ? 'text-emerald-400'
-                          : item.status === 'caution'
-                            ? 'text-amber-300'
-                            : 'text-rose-400'
-                      }`}
+                      style={{
+                        color:
+                          item.status === 'pass'
+                            ? 'var(--status-bullish)'
+                            : item.status === 'caution'
+                              ? 'var(--status-volatile)'
+                              : 'var(--status-bearish)',
+                      }}
+                      className="font-mono text-[11px] font-semibold uppercase"
                     >
                       {item.status}
                     </span>
                   </div>
                   <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
-                    <span className="text-slate-200">{item.actualValue}</span>
-                    <span className="text-slate-500">Rule: {item.targetRule}</span>
+                    <span className="text-[var(--text-primary)]">{item.actualValue}</span>
+                    <span className="text-[var(--text-muted)]">Rule: {item.targetRule}</span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-400 leading-relaxed">{item.explanation}</p>
+                  <p className="mt-1 text-xs text-[var(--text-secondary)] leading-relaxed">{item.explanation}</p>
                 </div>
               ))}
             </div>
@@ -923,10 +974,10 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
             {priceSpark && (
               <div className="p-5">
                 <div className="flex items-center justify-between text-xs mb-2">
-                  <span className="font-semibold text-slate-200">
+                  <span className="font-semibold text-[var(--text-primary)]">
                     45-Day Spot vs. Support / Resistance / EMA20
                   </span>
-                  <span className="font-mono text-[11px] text-slate-400">
+                  <span className="font-mono text-[11px] text-[var(--text-secondary)] tabular-nums">
                     Sup ${quote.supportLevel.toFixed(2)} · Res ${quote.resistanceLevel.toFixed(2)}
                   </span>
                 </div>
@@ -936,8 +987,8 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                     y1={priceSpark.resY}
                     x2={priceSpark.w - 12}
                     y2={priceSpark.resY}
-                    stroke="#F43F5E"
-                    strokeOpacity={0.4}
+                    stroke="var(--status-bearish)"
+                    strokeOpacity={0.5}
                     strokeDasharray="3 3"
                   />
                   <line
@@ -945,8 +996,8 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                     y1={priceSpark.emaY}
                     x2={priceSpark.w - 12}
                     y2={priceSpark.emaY}
-                    stroke="#F59E0B"
-                    strokeOpacity={0.55}
+                    stroke="var(--accent-gold)"
+                    strokeOpacity={0.65}
                     strokeDasharray="2 3"
                   />
                   <line
@@ -954,21 +1005,21 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                     y1={priceSpark.supY}
                     x2={priceSpark.w - 12}
                     y2={priceSpark.supY}
-                    stroke="#10B981"
-                    strokeOpacity={0.4}
+                    stroke="var(--status-bullish)"
+                    strokeOpacity={0.5}
                     strokeDasharray="3 3"
                   />
                   <path
                     d={priceSpark.closePath}
                     fill="none"
-                    stroke="#38BDF8"
+                    stroke="var(--accent-info)"
                     strokeWidth={2}
                   />
                   <circle
                     cx={priceSpark.lastX}
                     cy={priceSpark.lastY}
                     r={3.5}
-                    fill="#38BDF8"
+                    fill="var(--accent-info)"
                   />
                 </svg>
               </div>
@@ -976,35 +1027,37 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
           </div>
 
           {/* Mechanics-First Loss Anatomy */}
-          <div className="bg-[#111827] border border-slate-800 rounded-xl divide-y divide-slate-800/80">
+          <div className="vesper-card rounded-xl vesper-divide-y">
             <div className="p-5">
-              <h3 className="text-sm font-semibold text-slate-100">
+              <h3 className="text-sm font-semibold text-[var(--text-primary)]">
                 06. How This Structure Loses Money
               </h3>
-              <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+              <p className="text-xs text-[var(--text-secondary)] mt-1 leading-relaxed">
                 {meta.structuralEdge}
               </p>
             </div>
 
             <div className="p-5 space-y-4">
-              <div className="text-xs font-medium text-slate-300">
+              <div className="text-xs font-medium text-[var(--text-primary)]">
                 Exact Mechanical Failure Modes ({evaluation.failureModes.length} Active Risks)
               </div>
-              <div className="space-y-4 divide-y divide-slate-800/60">
+              <div className="space-y-4 vesper-divide-y">
                 {evaluation.failureModes.map((mode, idx) => (
                   <div key={mode.id} className={idx > 0 ? 'pt-4' : ''}>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-slate-100">
+                      <span className="text-xs font-semibold text-[var(--text-primary)]">
                         {idx + 1}. {mode.title}
                       </span>
                       <span
-                        className={`text-[11px] font-medium whitespace-nowrap ${
-                          mode.severity === 'catastrophic'
-                            ? 'text-rose-400'
-                            : mode.severity === 'moderate'
-                              ? 'text-amber-400'
-                              : 'text-slate-400'
-                        }`}
+                        style={{
+                          color:
+                            mode.severity === 'catastrophic'
+                              ? 'var(--status-bearish)'
+                              : mode.severity === 'moderate'
+                                ? 'var(--status-volatile)'
+                                : 'var(--text-secondary)',
+                        }}
+                        className="text-[11px] font-medium whitespace-nowrap"
                       >
                         {mode.severity === 'catastrophic'
                           ? 'Uncapped Risk'
@@ -1013,13 +1066,13 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                             : 'Bounded Risk'}
                       </span>
                     </div>
-                    <div className="mt-1 text-[11px] font-mono text-amber-300/90">
+                    <div style={{ color: 'var(--status-volatile)' }} className="mt-1 text-[11px] font-mono">
                       Trigger: {mode.triggerCondition}
                     </div>
-                    <p className="mt-1.5 text-xs text-slate-400 leading-relaxed">
+                    <p className="mt-1.5 text-xs text-[var(--text-secondary)] leading-relaxed">
                       {mode.mechanism}
                     </p>
-                    <p className="mt-1.5 text-xs text-emerald-300/90 leading-relaxed">
+                    <p style={{ color: 'var(--status-bullish)' }} className="mt-1.5 text-xs leading-relaxed">
                       Mitigation: {mode.mitigation}
                     </p>
                   </div>
@@ -1028,19 +1081,19 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
             </div>
 
             <div className="p-5 space-y-3">
-              <div className="text-xs font-semibold text-slate-100">
+              <div className="text-xs font-semibold text-[var(--text-primary)]">
                 Mechanical Entry &amp; Exit Rules
               </div>
-              <ul className="space-y-1.5 text-xs text-slate-300">
+              <ul className="space-y-1.5 text-xs text-[var(--text-primary)]">
                 {meta.entryRules.map((rule, i) => (
                   <li key={`e-${i}`} className="flex gap-2">
-                    <span className="font-mono text-slate-500">E{i + 1}.</span>
+                    <span className="font-mono text-[var(--text-muted)]">E{i + 1}.</span>
                     <span className="leading-relaxed">{rule}</span>
                   </li>
                 ))}
                 {meta.exitRules.map((rule, i) => (
-                  <li key={`x-${i}`} className="flex gap-2 text-slate-400">
-                    <span className="font-mono text-amber-400/80">X{i + 1}.</span>
+                  <li key={`x-${i}`} className="flex gap-2 text-[var(--text-secondary)]">
+                    <span style={{ color: 'var(--accent-gold)' }} className="font-mono">X{i + 1}.</span>
                     <span className="leading-relaxed">{rule}</span>
                   </li>
                 ))}
@@ -1051,19 +1104,22 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
       </div>
 
       {/* Section 07: Minimum Investment & Potential Risk/Reward Matrix Across All 22 Structures */}
-      <div className="bg-[#111827] border border-slate-800 rounded-xl overflow-hidden">
-        <div className="p-5 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-4">
+      <div className="vesper-card rounded-xl overflow-hidden">
+        <div
+          style={{ borderColor: 'var(--border-hairline)' }}
+          className="p-5 border-b flex flex-wrap items-center justify-between gap-4"
+        >
           <div>
-            <h3 className="text-sm font-semibold text-slate-100">
+            <h3 className="text-sm font-semibold text-[var(--text-primary)]">
               07. Minimum Investment &amp; Potential Risk / Reward Matrix ({quote.symbol})
             </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
               Compare exact 1-contract minimum capital required across all 22 strategies and filter by your potential reward-to-risk threshold
             </p>
           </div>
 
           {lowestCapitalRow && (
-            <div className="text-xs font-mono tabular-nums text-slate-300">
+            <div className="text-xs font-mono tabular-nums text-[var(--text-secondary)]">
               Lowest Entry on {quote.symbol}:{' '}
               <button
                 type="button"
@@ -1072,7 +1128,8 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                   setIvShiftPct(0);
                   onSelectPreset(lowestCapitalRow.id);
                 }}
-                className="text-sky-300 hover:text-sky-200 underline underline-offset-2 font-semibold"
+                style={{ color: 'var(--accent-gold)' }}
+                className="underline underline-offset-2 font-semibold"
               >
                 {lowestCapitalRow.name} (${lowestCapitalRow.minInvestment.toLocaleString()})
               </button>
@@ -1081,10 +1138,13 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
         </div>
 
         {/* Filter & Sort Controls */}
-        <div className="px-5 py-3 bg-slate-900/50 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+        <div
+          style={{ backgroundColor: 'var(--bg-recessed)', borderColor: 'var(--border-hairline)' }}
+          className="px-5 py-3 border-b flex flex-wrap items-center justify-between gap-3"
+        >
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-lg">
-              <span className="px-2 text-[11px] text-slate-500">Max Capital:</span>
+            <div className="flex flex-wrap items-center gap-1 p-1 vesper-card rounded-lg">
+              <span className="px-2 text-[11px] text-[var(--text-muted)]">Max Capital:</span>
               {([
                 ['all', 'Any'],
                 ['250', '≤ $250'],
@@ -1099,8 +1159,8 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                   onClick={() => setMaxCapitalMode(key)}
                   className={`px-2.5 py-1 text-xs font-mono rounded-md transition-colors whitespace-nowrap shrink-0 ${
                     maxCapitalMode === key
-                      ? 'bg-blue-600 text-white'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'vesper-btn-gold font-semibold'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   {label}
@@ -1114,13 +1174,13 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                   value={customCapitalLimit}
                   onChange={(e) => setCustomCapitalLimit(Number(e.target.value) || 50)}
                   aria-label="Custom max investment dollars"
-                  className="w-20 ml-1 bg-slate-950 border border-slate-700 rounded px-2 py-0.5 text-xs font-mono text-slate-100 focus:outline-none focus:border-blue-500"
+                  className="w-20 ml-1 vesper-input rounded px-2 py-0.5 text-xs font-mono"
                 />
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-lg">
-              <span className="px-2 text-[11px] text-slate-500">Min R:R:</span>
+            <div className="flex flex-wrap items-center gap-1 p-1 vesper-card rounded-lg">
+              <span className="px-2 text-[11px] text-[var(--text-muted)]">Min R:R:</span>
               {([
                 [0, 'Any'],
                 [0.4, '≥ 0.4x'],
@@ -1135,8 +1195,8 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                   onClick={() => setMinRrFilter(val)}
                   className={`px-2.5 py-1 text-xs font-mono rounded-md transition-colors whitespace-nowrap shrink-0 ${
                     minRrFilter === val
-                      ? 'bg-blue-600 text-white'
-                      : 'text-slate-400 hover:text-slate-200'
+                      ? 'vesper-btn-gold font-semibold'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   {label}
@@ -1149,16 +1209,23 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
             <button
               type="button"
               onClick={() => setMatrixVerifiedOnly((v) => !v)}
-              className={`px-2.5 py-1 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
+              style={
                 matrixVerifiedOnly
-                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
-                  : 'bg-slate-900 text-slate-400 hover:text-slate-200 border-slate-700'
+                  ? {
+                      backgroundColor: 'var(--status-bullish-soft)',
+                      color: 'var(--status-bullish)',
+                      borderColor: 'var(--status-bullish)',
+                    }
+                  : undefined
+              }
+              className={`px-2.5 py-1 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
+                matrixVerifiedOnly ? '' : 'vesper-btn-outline'
               }`}
             >
               {matrixVerifiedOnly ? 'Confirmed High-Prob Only' : 'All Audit States'}
             </button>
 
-            <span className="text-[11px] text-slate-400 ml-1">Sort by:</span>
+            <span className="text-[11px] text-[var(--text-secondary)] ml-1">Sort by:</span>
             <select
               value={matrixSort}
               onChange={(e) =>
@@ -1166,7 +1233,7 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                   e.target.value as 'minInvestment' | 'riskReward' | 'maxRoi' | 'pop'
                 )
               }
-              className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-blue-500"
+              className="vesper-input rounded-lg px-2.5 py-1 text-xs"
             >
               <option value="minInvestment">Lowest Min. Investment</option>
               <option value="riskReward">Highest Reward / Risk</option>
@@ -1179,7 +1246,10 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-800 text-[11px] font-medium text-slate-400 bg-slate-900/40">
+              <tr
+                style={{ backgroundColor: 'var(--bg-recessed)', borderColor: 'var(--border-hairline)' }}
+                className="border-b text-[11px] font-medium text-[var(--text-secondary)]"
+              >
                 <th className="py-2.5 px-4">Strategy Structure</th>
                 <th className="py-2.5 px-3">Bias</th>
                 <th className="py-2.5 px-3 text-right">Min. Investment</th>
@@ -1193,10 +1263,10 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                 <th className="py-2.5 px-4 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70 text-xs">
+            <tbody className="vesper-divide-y text-xs">
               {filteredMatrixRows.length === 0 ? (
                 <tr>
-                  <td colSpan={11} className="py-8 text-center text-slate-400">
+                  <td colSpan={11} className="py-8 text-center text-[var(--text-secondary)]">
                     No structures on {quote.symbol} match this maximum investment, risk/reward, or audit filter.
                   </td>
                 </tr>
@@ -1206,69 +1276,70 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                   return (
                     <tr
                       key={row.id}
-                      className={`hover:bg-slate-800/40 transition-colors ${
-                        isCurrent ? 'bg-blue-950/20' : ''
-                      }`}
+                      style={isCurrent ? { backgroundColor: 'var(--bg-active-row)' } : undefined}
+                      className="vesper-row-hover transition-colors"
                     >
                       <td className="py-2.5 px-4">
-                        <div className="font-medium text-slate-100">{row.name}</div>
-                        <div className="text-[11px] text-slate-500">
+                        <div className="font-medium text-[var(--text-primary)]">{row.name}</div>
+                        <div className="text-[11px] text-[var(--text-secondary)]">
                           {row.category} · {row.legsCount} {row.legsCount === 1 ? 'leg' : 'legs'}
                         </div>
                       </td>
                       <td className="py-2.5 px-3">
                         <span
-                          className={`text-xs font-medium ${
-                            row.bias === 'Bullish'
-                              ? 'text-emerald-400'
-                              : row.bias === 'Bearish'
-                                ? 'text-rose-400'
-                                : row.bias === 'Volatile'
-                                  ? 'text-amber-300'
-                                  : 'text-slate-300'
-                          }`}
+                          style={{ color: getBiasColor(row.bias) }}
+                          className="text-xs font-semibold"
                         >
                           {row.bias}
                         </span>
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-sky-300">
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-[var(--text-primary)]">
                         ${row.minInvestment.toLocaleString()}
                       </td>
-                      <td className="py-2.5 px-3 text-[11px] text-slate-400">
+                      <td className="py-2.5 px-3 text-[11px] text-[var(--text-secondary)]">
                         {row.investmentType}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-emerald-400">
+                      <td
+                        style={{ color: 'var(--status-bullish)' }}
+                        className="py-2.5 px-3 text-right font-mono tabular-nums font-medium"
+                      >
                         {formatMoney(row.maxProfit, 'Uncapped')}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-rose-400">
+                      <td
+                        style={{ color: 'var(--status-bearish)' }}
+                        className="py-2.5 px-3 text-right font-mono tabular-nums font-medium"
+                      >
                         {formatMoney(row.maxLoss, 'Uncapped')}
                       </td>
                       <td className="py-2.5 px-3 text-right font-mono tabular-nums font-semibold">
                         <span
-                          className={
-                            row.riskRewardRatio === null || row.riskRewardRatio >= 1
-                              ? 'text-emerald-300'
-                              : 'text-slate-200'
-                          }
+                          style={{
+                            color:
+                              row.riskRewardRatio === null || row.riskRewardRatio >= 1
+                                ? 'var(--status-bullish)'
+                                : 'var(--text-primary)',
+                          }}
                         >
                           {row.riskRewardRatio !== null ? `${row.riskRewardRatio.toFixed(2)}x` : 'Uncapped'}
                         </span>
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-200">
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[var(--text-primary)]">
                         {row.maxRoiPct !== null ? `${row.maxRoiPct}%` : 'Uncapped'}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-200">
+                      <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[var(--text-primary)]">
                         {row.pop.toFixed(1)}%
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-[11px]">
+                      <td className="py-2.5 px-3 font-mono tabular-nums text-[11px]">
                         <span
-                          className={`font-semibold ${
-                            row.auditVerdict === 'HIGH-PROBABILITY CONFIRMED'
-                              ? 'text-emerald-400'
-                              : row.auditVerdict === 'CONDITIONAL — REVIEW CAUTIONS'
-                                ? 'text-amber-300'
-                                : 'text-rose-400'
-                          }`}
+                          style={{
+                            color:
+                              row.auditVerdict === 'HIGH-PROBABILITY CONFIRMED'
+                                ? 'var(--status-bullish)'
+                                : row.auditVerdict === 'CONDITIONAL — REVIEW CAUTIONS'
+                                  ? 'var(--status-volatile)'
+                                  : 'var(--status-bearish)',
+                          }}
+                          className="font-semibold"
                         >
                           {row.auditPassed}/5{' '}
                           {row.auditVerdict === 'HIGH-PROBABILITY CONFIRMED'
@@ -1287,10 +1358,8 @@ export const OptionsLab: React.FC<OptionsLabProps> = ({
                             onSelectPreset(row.id);
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
-                          className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                            isCurrent
-                              ? 'bg-blue-600 text-white'
-                              : 'text-blue-300 hover:text-white bg-blue-600/15 hover:bg-blue-600 border border-blue-500/30'
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-md whitespace-nowrap shrink-0 ${
+                            isCurrent ? 'vesper-btn-gold' : 'vesper-btn-inspect'
                           }`}
                         >
                           {isCurrent ? 'Active' : 'Inspect'}

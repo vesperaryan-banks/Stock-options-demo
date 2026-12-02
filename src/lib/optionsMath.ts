@@ -1694,7 +1694,7 @@ export function buildOrderTicketText(
     .join('\n');
 
   return [
-    `STRATAFLOW VERIFIED TRADE TICKET — ${quote.symbol} @ $${quote.price.toFixed(2)}`,
+    `VESPEROPTIONS VERIFIED TRADE TICKET — ${quote.symbol} @ $${quote.price.toFixed(2)}`,
     `Strategy: ${strategyName}  |  Verdict: ${audit.verdict} (${audit.passedCount}/${audit.totalCount})`,
     `Order:    ${orderType} $${limitPerSh}/sh  (${formatDollars(evaluation.netCashflowTotal)} total)`,
     `Capital:  $${evaluation.minInvestment.toLocaleString()} (${evaluation.investmentType})`,

@@ -68,20 +68,20 @@ export const ApiAndSheets: React.FC<ApiAndSheetsProps> = ({ quote }) => {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-lg font-semibold text-slate-100">
+        <h2 className="text-lg font-semibold text-[var(--text-primary)]">
           01. REST API Sandbox &amp; Google Sheets Integration
         </h2>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-[var(--text-secondary)]">
           Full programmatic JSON and CSV endpoints plus zero-credit-wall Google Sheets formulas
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Live Endpoint Sandbox */}
-        <div className="lg:col-span-7 bg-[#111827] border border-slate-800 rounded-xl overflow-hidden">
-          <div className="p-4 border-b border-slate-800 space-y-3">
+        <div className="lg:col-span-7 vesper-card rounded-xl overflow-hidden">
+          <div style={{ borderColor: 'var(--border-hairline)' }} className="p-4 border-b space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-lg">
+              <div className="flex items-center gap-1 p-1 vesper-recessed rounded-lg">
                 {(['quote', 'chain', 'candles', 'scanner'] as const).map((ep) => (
                   <button
                     key={ep}
@@ -89,8 +89,8 @@ export const ApiAndSheets: React.FC<ApiAndSheetsProps> = ({ quote }) => {
                     onClick={() => setEndpoint(ep)}
                     className={`px-3 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                       endpoint === ep
-                        ? 'bg-blue-600 text-white'
-                        : 'text-slate-400 hover:text-slate-200'
+                        ? 'vesper-btn-gold font-semibold'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     /{ep}
@@ -99,7 +99,7 @@ export const ApiAndSheets: React.FC<ApiAndSheetsProps> = ({ quote }) => {
               </div>
 
               {endpoint !== 'scanner' && (
-                <div className="flex items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-lg">
+                <div className="flex items-center gap-1 p-1 vesper-recessed rounded-lg">
                   {(['json', 'csv'] as const).map((fmt) => (
                     <button
                       key={fmt}
@@ -107,8 +107,8 @@ export const ApiAndSheets: React.FC<ApiAndSheetsProps> = ({ quote }) => {
                       onClick={() => setFormat(fmt)}
                       className={`px-2.5 py-1 text-xs font-mono uppercase rounded-md transition-colors ${
                         format === fmt
-                          ? 'bg-slate-800 text-slate-100'
-                          : 'text-slate-400 hover:text-slate-200'
+                          ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-gold)]'
+                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                       }`}
                     >
                       {fmt}
@@ -119,14 +119,17 @@ export const ApiAndSheets: React.FC<ApiAndSheetsProps> = ({ quote }) => {
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs font-mono text-slate-300 truncate">
+              <div
+                style={{ backgroundColor: 'var(--bg-code)', borderColor: 'var(--border-hairline)' }}
+                className="flex-1 border rounded-lg px-3 py-2 text-xs font-mono text-[var(--text-primary)] truncate"
+              >
                 GET {buildUrl()}
               </div>
               <button
                 type="button"
                 onClick={handleRunQuery}
                 disabled={loading}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg vesper-btn-gold whitespace-nowrap shrink-0"
               >
                 <Play className="w-3.5 h-3.5" />
                 {loading ? 'Fetching...' : 'Send Request'}
@@ -134,18 +137,21 @@ export const ApiAndSheets: React.FC<ApiAndSheetsProps> = ({ quote }) => {
             </div>
           </div>
 
-          <pre className="p-4 text-[11px] font-mono text-slate-300 bg-slate-950/70 overflow-auto h-96 leading-relaxed">
+          <pre
+            style={{ backgroundColor: 'var(--bg-code)' }}
+            className="p-4 text-[11px] font-mono text-[var(--text-primary)] overflow-auto h-96 leading-relaxed"
+          >
             {responseBody || '// Click "Send Request" to inspect live JSON or CSV output from the server.'}
           </pre>
         </div>
 
         {/* Google Sheets Formula Builder */}
-        <div className="lg:col-span-5 bg-[#111827] border border-slate-800 rounded-xl divide-y divide-slate-800/80">
+        <div className="lg:col-span-5 vesper-card rounded-xl vesper-divide-y">
           <div className="p-5">
-            <h3 className="text-sm font-semibold text-slate-100">
+            <h3 className="text-sm font-semibold text-[var(--text-primary)]">
               Google Sheets Live Formula Templates
             </h3>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-[var(--text-secondary)] mt-1">
               Paste directly into any cell to stream live quotes, candles, and full Greeks without manual CSV imports.
             </p>
           </div>
@@ -153,24 +159,31 @@ export const ApiAndSheets: React.FC<ApiAndSheetsProps> = ({ quote }) => {
           {sheetsFormulas.map((item, idx) => (
             <div key={idx} className="p-5 space-y-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-slate-200">{item.label}</span>
+                <span className="text-xs font-semibold text-[var(--text-primary)]">{item.label}</span>
                 <button
                   type="button"
                   onClick={() => copyText(`f-${idx}`, item.formula)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded transition-colors shrink-0"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded vesper-btn-outline shrink-0"
                 >
                   {copiedFormula === `f-${idx}` ? (
-                    <Check className="w-3 h-3 text-emerald-400" />
+                    <Check style={{ color: 'var(--status-bullish)' }} className="w-3 h-3" />
                   ) : (
                     <Copy className="w-3 h-3" />
                   )}
                   {copiedFormula === `f-${idx}` ? 'Copied' : 'Copy'}
                 </button>
               </div>
-              <div className="p-2.5 bg-slate-950 border border-slate-800 rounded-lg text-[11px] font-mono text-emerald-300 break-all">
+              <div
+                style={{
+                  backgroundColor: 'var(--bg-code)',
+                  borderColor: 'var(--border-hairline)',
+                  color: 'var(--status-bullish)',
+                }}
+                className="p-2.5 border rounded-lg text-[11px] font-mono break-all"
+              >
                 {item.formula}
               </div>
-              <p className="text-[11px] text-slate-400 leading-relaxed">{item.desc}</p>
+              <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>

@@ -197,39 +197,42 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
 
   const cellColorStyle = (pnl: number): React.CSSProperties => {
     if (pnl > 0) {
-      const intensity = Math.min(0.65, 0.12 + (pnl / Math.max(50, heatmap.maxProfitCell)) * 0.53);
+      const intensity = Math.min(0.45, 0.10 + (pnl / Math.max(50, heatmap.maxProfitCell)) * 0.35);
       return { backgroundColor: `rgba(16, 185, 129, ${intensity.toFixed(2)})` };
     }
     if (pnl < 0) {
-      const intensity = Math.min(0.65, 0.12 + (Math.abs(pnl) / Math.max(50, Math.abs(heatmap.maxLossCell))) * 0.53);
-      return { backgroundColor: `rgba(244, 63, 94, ${intensity.toFixed(2)})` };
+      const intensity = Math.min(0.45, 0.10 + (Math.abs(pnl) / Math.max(50, Math.abs(heatmap.maxLossCell))) * 0.35);
+      return { backgroundColor: `rgba(225, 29, 72, ${intensity.toFixed(2)})` };
     }
-    return { backgroundColor: 'rgba(30, 41, 59, 0.45)' };
+    return { backgroundColor: 'var(--bg-recessed)' };
   };
 
   return (
-    <div className="bg-[#111827] border border-slate-800 rounded-xl overflow-hidden">
+    <div className="vesper-card rounded-xl overflow-hidden">
       {/* Chart Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-800/80">
+      <div
+        style={{ borderColor: 'var(--border-hairline)' }}
+        className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 border-b"
+      >
         <div>
-          <h3 className="text-sm font-semibold text-slate-100">
+          <h3 className="text-sm font-semibold text-[var(--text-primary)]">
             02. Visual Payoff &amp; Price × Time Loss Topology
           </h3>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-[var(--text-secondary)] mt-0.5">
             Switch between continuous payoff curves and day-by-day price/time decay matrix
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
           {viewMode === 'heatmap' && (
-            <div className="flex items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-lg">
+            <div className="flex items-center gap-1 p-1 vesper-recessed rounded-lg">
               <button
                 type="button"
                 onClick={() => setHeatmapUnit('dollars')}
                 className={`px-2 py-0.5 text-[11px] font-mono rounded transition-colors ${
                   heatmapUnit === 'dollars'
-                    ? 'bg-slate-800 text-slate-100'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-gold)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 $ P&amp;L
@@ -239,8 +242,8 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
                 onClick={() => setHeatmapUnit('roi')}
                 className={`px-2 py-0.5 text-[11px] font-mono rounded transition-colors ${
                   heatmapUnit === 'roi'
-                    ? 'bg-slate-800 text-slate-100'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-gold)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 % ROI
@@ -248,14 +251,14 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
             </div>
           )}
 
-          <div className="flex items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-lg">
+          <div className="flex items-center gap-1 p-1 vesper-recessed rounded-lg">
             <button
               type="button"
               onClick={() => setViewMode('curve')}
               className={`px-3 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 viewMode === 'curve'
-                  ? 'bg-blue-600 text-white'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'vesper-btn-gold font-semibold'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               Payoff Curves
@@ -265,8 +268,8 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
               onClick={() => setViewMode('heatmap')}
               className={`px-3 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 viewMode === 'heatmap'
-                  ? 'bg-blue-600 text-white'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'vesper-btn-gold font-semibold'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
               Price × Time Heatmap
@@ -278,62 +281,67 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
       {viewMode === 'curve' ? (
         <>
           {/* Live Hover Readout Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-2 bg-slate-900/60 border-b border-slate-800/70 text-xs font-mono tabular-nums">
+          <div
+            style={{ backgroundColor: 'var(--bg-recessed)', borderColor: 'var(--border-hairline)' }}
+            className="flex flex-wrap items-center justify-between gap-3 px-5 py-2 border-b text-xs font-mono tabular-nums"
+          >
             {hovered ? (
               <>
                 <div className="flex flex-wrap items-center gap-4">
-                  <span className="text-slate-400">
+                  <span className="text-[var(--text-secondary)]">
                     Spot:{' '}
-                    <strong className="text-slate-100">${hovered.price.toFixed(2)}</strong>{' '}
-                    <span className="text-slate-500">
+                    <strong className="text-[var(--text-primary)]">${hovered.price.toFixed(2)}</strong>{' '}
+                    <span className="text-[var(--text-muted)]">
                       ({hovered.price >= quote.price ? '+' : ''}
                       {(((hovered.price - quote.price) / quote.price) * 100).toFixed(1)}%)
                     </span>
                   </span>
-                  <span className="text-slate-400">
+                  <span className="text-[var(--text-secondary)]">
                     At Exp:{' '}
                     <strong
-                      className={
-                        hovered.expPnl >= 0 ? 'text-emerald-400' : 'text-rose-400'
-                      }
+                      style={{
+                        color:
+                          hovered.expPnl >= 0 ? 'var(--status-bullish)' : 'var(--status-bearish)',
+                      }}
                     >
                       {formatDollar(hovered.expPnl)}
                     </strong>
                   </span>
-                  <span className="text-slate-400">
+                  <span className="text-[var(--text-secondary)]">
                     At T+{daysElapsed}:{' '}
                     <strong
-                      className={
-                        hovered.tZeroPnl >= 0 ? 'text-sky-400' : 'text-amber-400'
-                      }
+                      style={{
+                        color:
+                          hovered.tZeroPnl >= 0 ? 'var(--accent-info)' : 'var(--status-volatile)',
+                      }}
                     >
                       {formatDollar(hovered.tZeroPnl)}
                     </strong>
                   </span>
                 </div>
-                <span className="text-slate-500">Crosshair active</span>
+                <span className="text-[var(--text-muted)]">Crosshair active</span>
               </>
             ) : (
               <>
-                <div className="flex flex-wrap items-center gap-4 text-slate-400">
+                <div className="flex flex-wrap items-center gap-4 text-[var(--text-secondary)]">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="w-3 h-0.5 bg-emerald-400 inline-block" />
+                    <span style={{ backgroundColor: 'var(--status-bullish)' }} className="w-3 h-0.5 inline-block" />
                     Profit Exp
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="w-3 h-0.5 bg-rose-400 inline-block" />
+                    <span style={{ backgroundColor: 'var(--status-bearish)' }} className="w-3 h-0.5 inline-block" />
                     Loss Exp
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="w-3 h-0.5 border-t-2 border-dashed border-sky-400 inline-block" />
+                    <span style={{ borderColor: 'var(--chart-tzero)' }} className="w-3 h-0.5 border-t-2 border-dashed inline-block" />
                     T+{daysElapsed}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="w-3 h-0.5 border-t border-dotted border-amber-400 inline-block" />
+                    <span style={{ borderColor: 'var(--chart-tmid)' }} className="w-3 h-0.5 border-t border-dotted inline-block" />
                     T+{Math.round(maxDte / 2)}
                   </span>
                 </div>
-                <span className="text-slate-500">Hover chart to inspect price slices</span>
+                <span className="text-[var(--text-muted)]">Hover chart to inspect price slices</span>
               </>
             )}
           </div>
@@ -353,14 +361,15 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
                 y={pad.top}
                 width={Math.max(2, emHighX - emLowX)}
                 height={plotH}
-                fill="rgba(59, 130, 246, 0.05)"
+                fill="var(--chart-density)"
               />
               <line
                 x1={emLowX}
                 y1={pad.top}
                 x2={emLowX}
                 y2={pad.top + plotH}
-                stroke="rgba(59, 130, 246, 0.25)"
+                stroke="var(--accent-gold)"
+                strokeOpacity={0.35}
                 strokeDasharray="2 4"
               />
               <line
@@ -368,14 +377,16 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
                 y1={pad.top}
                 x2={emHighX}
                 y2={pad.top + plotH}
-                stroke="rgba(59, 130, 246, 0.25)"
+                stroke="var(--accent-gold)"
+                strokeOpacity={0.35}
                 strokeDasharray="2 4"
               />
               <text
                 x={(emLowX + emHighX) / 2}
                 y={pad.top - 10}
                 textAnchor="middle"
-                className="fill-blue-400/80 text-[10px] font-mono"
+                fill="var(--accent-gold)"
+                className="text-[10px] font-mono"
               >
                 ±1σ Expected Move (68% prob)
               </text>
@@ -389,14 +400,15 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
                       y1={y}
                       x2={width - pad.right}
                       y2={y}
-                      stroke="rgba(148, 163, 184, 0.1)"
+                      stroke="var(--chart-grid)"
                       strokeWidth={1}
                     />
                     <text
                       x={pad.left - 8}
                       y={y + 3.5}
                       textAnchor="end"
-                      className="fill-slate-400 text-[10px] font-mono"
+                      fill="var(--text-secondary)"
+                      className="text-[10px] font-mono"
                     >
                       {formatDollar(val)}
                     </text>
@@ -413,14 +425,15 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
                       y1={pad.top}
                       x2={x}
                       y2={pad.top + plotH}
-                      stroke="rgba(148, 163, 184, 0.07)"
+                      stroke="var(--chart-grid)"
                       strokeWidth={1}
                     />
                     <text
                       x={x}
                       y={height - 14}
                       textAnchor="middle"
-                      className="fill-slate-400 text-[10px] font-mono"
+                      fill="var(--text-secondary)"
+                      className="text-[10px] font-mono"
                     >
                       ${p.toFixed(0)}
                     </text>
@@ -429,14 +442,14 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
               })}
 
               {densityPath && (
-                <path d={densityPath} fill="rgba(148, 163, 184, 0.12)" stroke="none" />
+                <path d={densityPath} fill="var(--chart-density)" stroke="none" />
               )}
 
               {expProfitSegments.map((d, i) => (
-                <path key={`p-${i}`} d={d} fill="rgba(16, 185, 129, 0.16)" />
+                <path key={`p-${i}`} d={d} fill="var(--status-bullish)" fillOpacity={0.16} />
               ))}
               {expLossSegments.map((d, i) => (
-                <path key={`l-${i}`} d={d} fill="rgba(244, 63, 94, 0.17)" />
+                <path key={`l-${i}`} d={d} fill="var(--status-bearish)" fillOpacity={0.16} />
               ))}
 
               {evaluation.lossZones.map((lz, idx) => {
@@ -450,7 +463,8 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
                       x={x1 + span / 2}
                       y={pad.top + plotH - 12}
                       textAnchor="middle"
-                      className="fill-rose-300/90 text-[10px] font-medium"
+                      fill="var(--status-bearish)"
+                      className="text-[10px] font-medium"
                     >
                       {lz.label}
                     </text>
@@ -463,23 +477,23 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
                 y1={zeroY}
                 x2={width - pad.right}
                 y2={zeroY}
-                stroke="rgba(226, 232, 240, 0.45)"
+                stroke="var(--chart-zero)"
                 strokeWidth={1.2}
               />
 
               <path
                 d={tMidPath}
                 fill="none"
-                stroke="#FBBF24"
+                stroke="var(--chart-tmid)"
                 strokeWidth={1.5}
                 strokeDasharray="2 3"
-                opacity={0.75}
+                opacity={0.85}
               />
 
               <path
                 d={tZeroPath}
                 fill="none"
-                stroke="#38BDF8"
+                stroke="var(--chart-tzero)"
                 strokeWidth={2}
                 strokeDasharray="5 4"
               />
@@ -500,14 +514,14 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
               <path
                 d={expPath}
                 fill="none"
-                stroke="#10B981"
+                stroke="var(--status-bullish)"
                 strokeWidth={2.5}
                 clipPath="url(#profit-clip)"
               />
               <path
                 d={expPath}
                 fill="none"
-                stroke="#F43F5E"
+                stroke="var(--status-bearish)"
                 strokeWidth={2.5}
                 clipPath="url(#loss-clip)"
               />
@@ -517,7 +531,7 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
                 y1={pad.top}
                 x2={spotX}
                 y2={pad.top + plotH}
-                stroke="#E2E8F0"
+                stroke="var(--chart-spot)"
                 strokeWidth={1}
                 strokeDasharray="3 3"
                 opacity={0.7}
@@ -526,7 +540,8 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
                 x={spotX}
                 y={pad.top + 14}
                 textAnchor="middle"
-                className="fill-slate-200 text-[10px] font-mono font-semibold"
+                fill="var(--text-primary)"
+                className="text-[10px] font-mono font-semibold"
               >
                 Spot ${quote.price.toFixed(2)}
               </text>
@@ -539,15 +554,16 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
                       cx={bx}
                       cy={zeroY}
                       r={4.5}
-                      fill="#0B1120"
-                      stroke="#F59E0B"
+                      fill="var(--bg-surface)"
+                      stroke="var(--accent-gold)"
                       strokeWidth={2}
                     />
                     <text
                       x={bx}
                       y={zeroY - 10}
                       textAnchor="middle"
-                      className="fill-amber-300 text-[10px] font-mono font-medium"
+                      fill="var(--status-volatile)"
+                      className="text-[10px] font-mono font-medium"
                     >
                       BE ${be.toFixed(2)}
                     </text>
@@ -562,7 +578,7 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
                     y1={pad.top}
                     x2={xScale(hovered.price)}
                     y2={pad.top + plotH}
-                    stroke="#94A3B8"
+                    stroke="var(--text-muted)"
                     strokeWidth={1}
                     strokeDasharray="2 2"
                   />
@@ -570,16 +586,16 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
                     cx={xScale(hovered.price)}
                     cy={yScale(hovered.expPnl)}
                     r={4.5}
-                    fill={hovered.expPnl >= 0 ? '#10B981' : '#F43F5E'}
-                    stroke="#0B1120"
+                    fill={hovered.expPnl >= 0 ? 'var(--status-bullish)' : 'var(--status-bearish)'}
+                    stroke="var(--bg-surface)"
                     strokeWidth={1.5}
                   />
                   <circle
                     cx={xScale(hovered.price)}
                     cy={yScale(hovered.tZeroPnl)}
                     r={4}
-                    fill="#38BDF8"
-                    stroke="#0B1120"
+                    fill="var(--chart-tzero)"
+                    stroke="var(--bg-surface)"
                     strokeWidth={1.5}
                   />
                 </g>
@@ -592,7 +608,7 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
         <div className="p-4 overflow-x-auto">
           <table className="w-full text-right border-collapse font-mono tabular-nums text-[11px]">
             <thead>
-              <tr className="border-b border-slate-800 text-slate-400">
+              <tr style={{ borderColor: 'var(--border-hairline)' }} className="border-b text-[var(--text-secondary)]">
                 <th className="py-2 px-3 text-left">Spot Level</th>
                 {heatmap.dayLabels.map((lbl, cIdx) => (
                   <th key={cIdx} className="py-2 px-2 text-center font-medium">
@@ -601,19 +617,28 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-900">
+            <tbody className="vesper-divide-y">
               {heatmap.priceLevels.map((price, rIdx) => {
                 const isSpotRow = Math.abs(price - quote.price) < 0.02;
                 const pctDiff = (((price - quote.price) / quote.price) * 100).toFixed(0);
                 return (
-                  <tr key={rIdx} className={isSpotRow ? 'ring-1 ring-blue-400/70' : ''}>
+                  <tr
+                    key={rIdx}
+                    style={
+                      isSpotRow
+                        ? { outline: '1px solid var(--accent-gold)', backgroundColor: 'var(--bg-active-row)' }
+                        : undefined
+                    }
+                  >
                     <td
                       className={`py-1.5 px-3 text-left whitespace-nowrap ${
-                        isSpotRow ? 'text-blue-300 font-semibold bg-blue-950/30' : 'text-slate-300'
+                        isSpotRow
+                          ? 'text-[var(--accent-gold)] font-semibold'
+                          : 'text-[var(--text-primary)]'
                       }`}
                     >
                       ${price.toFixed(2)}{' '}
-                      <span className="text-[10px] text-slate-500">
+                      <span className="text-[10px] text-[var(--text-muted)]">
                         ({Number(pctDiff) > 0 ? `+${pctDiff}%` : isSpotRow ? 'Spot' : `${pctDiff}%`})
                       </span>
                     </td>
@@ -625,10 +650,17 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
                       return (
                         <td
                           key={cIdx}
-                          style={cellColorStyle(pnl)}
-                          className={`py-1.5 px-2 text-center border border-[#0B1120]/60 ${
-                            pnl > 0 ? 'text-emerald-100' : pnl < 0 ? 'text-rose-100' : 'text-slate-300'
-                          }`}
+                          style={{
+                            ...cellColorStyle(pnl),
+                            borderColor: 'var(--bg-surface)',
+                            color:
+                              pnl > 0
+                                ? 'var(--status-bullish)'
+                                : pnl < 0
+                                  ? 'var(--status-bearish)'
+                                  : 'var(--text-secondary)',
+                          }}
+                          className="py-1.5 px-2 text-center border font-medium"
                         >
                           {heatmapUnit === 'dollars'
                             ? formatDollar(pnl)
@@ -645,11 +677,14 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
       )}
 
       {/* What-If Time & Implied Volatility Stress Sliders */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 px-5 py-3.5 bg-slate-900/50 border-t border-slate-800/80 items-center">
+      <div
+        style={{ backgroundColor: 'var(--bg-recessed)', borderColor: 'var(--border-hairline)' }}
+        className="grid grid-cols-1 md:grid-cols-12 gap-4 px-5 py-3.5 border-t items-center"
+      >
         <div className="md:col-span-5">
           <div className="flex items-center justify-between text-xs mb-1.5">
-            <span className="text-slate-300 font-medium">Time Progression (Theta Decay)</span>
-            <span className="font-mono tabular-nums text-sky-400">
+            <span className="text-[var(--text-primary)] font-medium">Time Progression (Theta Decay)</span>
+            <span style={{ color: 'var(--accent-info)' }} className="font-mono tabular-nums">
               Day {daysElapsed} of {maxDte} ({Math.max(0, maxDte - daysElapsed)} DTE left)
             </span>
           </div>
@@ -659,21 +694,24 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
             max={Math.max(1, maxDte)}
             value={daysElapsed}
             onChange={(e) => onDaysElapsedChange(Number(e.target.value))}
-            className="w-full accent-sky-500 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
+            style={{ accentColor: 'var(--accent-gold)', backgroundColor: 'var(--border-hairline)' }}
+            className="w-full h-1.5 rounded-lg cursor-pointer"
           />
         </div>
 
         <div className="md:col-span-5">
           <div className="flex items-center justify-between text-xs mb-1.5">
-            <span className="text-slate-300 font-medium">Implied Volatility Shock</span>
+            <span className="text-[var(--text-primary)] font-medium">Implied Volatility Shock</span>
             <span
-              className={`font-mono tabular-nums ${
-                ivShiftPct > 0
-                  ? 'text-amber-400'
-                  : ivShiftPct < 0
-                    ? 'text-emerald-400'
-                    : 'text-slate-300'
-              }`}
+              style={{
+                color:
+                  ivShiftPct > 0
+                    ? 'var(--status-volatile)'
+                    : ivShiftPct < 0
+                      ? 'var(--status-bullish)'
+                      : 'var(--text-secondary)',
+              }}
+              className="font-mono tabular-nums"
             >
               {ivShiftPct > 0 ? `+${ivShiftPct}% IV Spike` : ivShiftPct < 0 ? `${ivShiftPct}% IV Crush` : '0% (Current IV)'}
             </span>
@@ -685,7 +723,8 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
             step={5}
             value={ivShiftPct}
             onChange={(e) => onIvShiftChange(Number(e.target.value))}
-            className="w-full accent-blue-500 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
+            style={{ accentColor: 'var(--accent-gold)', backgroundColor: 'var(--border-hairline)' }}
+            className="w-full h-1.5 rounded-lg cursor-pointer"
           />
         </div>
 
@@ -696,7 +735,7 @@ export const PayoffDiagram: React.FC<PayoffDiagramProps> = ({
               onDaysElapsedChange(0);
               onIvShiftChange(0);
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg vesper-btn-outline whitespace-nowrap shrink-0"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset Stress

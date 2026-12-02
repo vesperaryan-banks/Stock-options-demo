@@ -66,10 +66,10 @@ export const SignalScanner: React.FC<SignalScannerProps> = ({ onLoadSetup }) => 
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-slate-100">
+          <h2 className="text-lg font-semibold text-[var(--text-primary)]">
             01. High-Probability Setup &amp; Volatility Edge Scanner
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[var(--text-secondary)]">
             Filter liquid optionable equities by minimum capital outlay, potential reward-to-risk ratio, and IV regime
           </p>
         </div>
@@ -78,7 +78,7 @@ export const SignalScanner: React.FC<SignalScannerProps> = ({ onLoadSetup }) => 
           type="button"
           onClick={fetchScanner}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0 disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg vesper-btn-outline whitespace-nowrap shrink-0 disabled:opacity-50"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           Refresh Scan
@@ -86,17 +86,17 @@ export const SignalScanner: React.FC<SignalScannerProps> = ({ onLoadSetup }) => 
       </div>
 
       {/* Filter Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-[#111827] border border-slate-800 rounded-xl p-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 vesper-card rounded-xl p-3">
         <div className="flex flex-wrap items-center gap-3">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter ticker or company..."
-            className="w-48 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
+            className="w-48 vesper-input rounded-lg px-3 py-1.5 text-xs placeholder:text-[var(--text-muted)]"
           />
 
-          <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-lg border border-slate-800">
+          <div className="flex items-center gap-1 p-1 vesper-recessed rounded-lg">
             {([
               ['all', 'All IV'],
               ['high', 'IVR ≥40'],
@@ -108,8 +108,8 @@ export const SignalScanner: React.FC<SignalScannerProps> = ({ onLoadSetup }) => 
                 onClick={() => setIvFilter(key)}
                 className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   ivFilter === key
-                    ? 'bg-slate-800 text-slate-100'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'vesper-btn-gold font-semibold'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {label}
@@ -117,7 +117,7 @@ export const SignalScanner: React.FC<SignalScannerProps> = ({ onLoadSetup }) => 
             ))}
           </div>
 
-          <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-lg border border-slate-800">
+          <div className="flex items-center gap-1 p-1 vesper-recessed rounded-lg">
             {(['all', 'Bullish', 'Bearish', 'Range-Bound'] as const).map((bias) => (
               <button
                 key={bias}
@@ -125,8 +125,8 @@ export const SignalScanner: React.FC<SignalScannerProps> = ({ onLoadSetup }) => 
                 onClick={() => setBiasFilter(bias)}
                 className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                   biasFilter === bias
-                    ? 'bg-slate-800 text-slate-100'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'vesper-btn-gold font-semibold'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 }`}
               >
                 {bias === 'all' ? 'All Biases' : bias}
@@ -139,7 +139,7 @@ export const SignalScanner: React.FC<SignalScannerProps> = ({ onLoadSetup }) => 
               aria-label="Filter by maximum investment"
               value={maxBudget}
               onChange={(e) => setMaxBudget(e.target.value)}
-              className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-blue-500"
+              className="vesper-input rounded-lg px-2.5 py-1.5 text-xs font-mono"
             >
               <option value="all">Max Capital: Any</option>
               <option value="300">Max Capital: ≤ $300</option>
@@ -151,7 +151,7 @@ export const SignalScanner: React.FC<SignalScannerProps> = ({ onLoadSetup }) => 
               aria-label="Filter by minimum reward to risk ratio"
               value={minRr}
               onChange={(e) => setMinRr(Number(e.target.value))}
-              className="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-mono text-slate-200 focus:outline-none focus:border-blue-500"
+              className="vesper-input rounded-lg px-2.5 py-1.5 text-xs font-mono"
             >
               <option value={0}>Min R:R: Any</option>
               <option value={0.4}>Min R:R: ≥ 0.40x</option>
@@ -163,10 +163,17 @@ export const SignalScanner: React.FC<SignalScannerProps> = ({ onLoadSetup }) => 
             <button
               type="button"
               onClick={() => setVerifiedOnly((v) => !v)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
+              style={
                 verifiedOnly
-                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
-                  : 'bg-slate-900 text-slate-400 hover:text-slate-200 border-slate-700'
+                  ? {
+                      backgroundColor: 'var(--status-bullish-soft)',
+                      color: 'var(--status-bullish)',
+                      borderColor: 'var(--status-bullish)',
+                    }
+                  : undefined
+              }
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
+                verifiedOnly ? '' : 'vesper-btn-outline'
               }`}
             >
               {verifiedOnly ? 'Confirmed High-Prob Only' : 'All Audit States'}
@@ -174,23 +181,33 @@ export const SignalScanner: React.FC<SignalScannerProps> = ({ onLoadSetup }) => 
           </div>
         </div>
 
-        <div className="text-xs font-mono text-slate-400 tabular-nums">
+        <div className="text-xs font-mono text-[var(--text-secondary)] tabular-nums">
           {filteredRows.length} of {rows.length} setups
         </div>
       </div>
 
       {error && (
-        <div className="p-4 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs text-rose-300">
+        <div
+          style={{
+            backgroundColor: 'var(--status-bearish-soft)',
+            borderColor: 'var(--status-bearish)',
+            color: 'var(--status-bearish)',
+          }}
+          className="p-4 border rounded-xl text-xs"
+        >
           {error}
         </div>
       )}
 
       {/* High-Density Scanner Table */}
-      <div className="bg-[#111827] border border-slate-800 rounded-xl overflow-hidden">
+      <div className="vesper-card rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-800 text-[11px] font-medium text-slate-400 bg-slate-900/50">
+              <tr
+                style={{ backgroundColor: 'var(--bg-recessed)', borderColor: 'var(--border-hairline)' }}
+                className="border-b text-[11px] font-medium text-[var(--text-secondary)]"
+              >
                 <th className="py-3 px-4">Ticker</th>
                 <th className="py-3 px-3 text-right">Spot</th>
                 <th className="py-3 px-3 text-right">IV30 / HV20</th>
@@ -206,114 +223,140 @@ export const SignalScanner: React.FC<SignalScannerProps> = ({ onLoadSetup }) => 
                 <th className="py-3 px-4 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70 text-xs">
+            <tbody className="vesper-divide-y text-xs">
               {loading ? (
                 Array.from({ length: 6 }).map((_, i) => (
                   <tr key={i}>
                     <td colSpan={13} className="py-3.5 px-4">
-                      <div className="h-4 bg-slate-800/70 rounded animate-pulse w-full" />
+                      <div className="h-4 bg-[var(--bg-recessed)] rounded animate-pulse w-full" />
                     </td>
                   </tr>
                 ))
               ) : filteredRows.length === 0 ? (
                 <tr>
-                  <td colSpan={13} className="py-10 text-center text-slate-400">
+                  <td colSpan={13} className="py-10 text-center text-[var(--text-secondary)]">
                     No setups match the active capital, risk/reward, or volatility filters.
                   </td>
                 </tr>
               ) : (
                 filteredRows.map((row) => (
-                  <tr key={row.symbol} className="hover:bg-slate-800/40 transition-colors">
+                  <tr key={row.symbol} className="vesper-row-hover transition-colors">
                     <td className="py-3 px-4">
-                      <div className="font-mono font-semibold text-slate-100">{row.symbol}</div>
-                      <div className="text-[11px] text-slate-500 truncate max-w-[130px]">
+                      <div className="font-mono font-semibold text-[var(--text-primary)]">
+                        {row.symbol}
+                      </div>
+                      <div className="text-[11px] text-[var(--text-muted)] truncate max-w-[130px]">
                         {row.name}
                       </div>
                     </td>
                     <td className="py-3 px-3 text-right font-mono tabular-nums">
-                      <div className="text-slate-100 font-medium">${row.price.toFixed(2)}</div>
+                      <div className="text-[var(--text-primary)] font-medium">
+                        ${row.price.toFixed(2)}
+                      </div>
                       <div
-                        className={`text-[11px] ${
-                          row.changePercent >= 0 ? 'text-emerald-400' : 'text-rose-400'
-                        }`}
+                        style={{
+                          color:
+                            row.changePercent >= 0
+                              ? 'var(--status-bullish)'
+                              : 'var(--status-bearish)',
+                        }}
+                        className="text-[11px]"
                       >
                         {row.changePercent >= 0 ? '+' : ''}
                         {row.changePercent.toFixed(2)}%
                       </div>
                     </td>
                     <td className="py-3 px-3 text-right font-mono tabular-nums">
-                      <div className="text-slate-200">{row.iv30}% / {row.hv20}%</div>
+                      <div className="text-[var(--text-primary)]">
+                        {row.iv30}% / {row.hv20}%
+                      </div>
                       <div
-                        className={`text-[11px] ${
-                          row.ivHvSpread >= 0 ? 'text-emerald-400' : 'text-amber-400'
-                        }`}
+                        style={{
+                          color:
+                            row.ivHvSpread >= 0
+                              ? 'var(--status-bullish)'
+                              : 'var(--status-volatile)',
+                        }}
+                        className="text-[11px]"
                       >
                         {row.ivHvSpread >= 0 ? `+${row.ivHvSpread}% VRP` : `${row.ivHvSpread}% Disc`}
                       </div>
                     </td>
                     <td className="py-3 px-3 text-right font-mono tabular-nums">
                       <span
-                        className={`font-semibold ${
-                          row.ivRank >= 50
-                            ? 'text-amber-300'
-                            : row.ivRank < 25
-                              ? 'text-sky-300'
-                              : 'text-slate-200'
-                        }`}
+                        style={{
+                          color:
+                            row.ivRank >= 50
+                              ? 'var(--status-volatile)'
+                              : row.ivRank < 25
+                                ? 'var(--accent-info)'
+                                : 'var(--text-primary)',
+                        }}
+                        className="font-semibold"
                       >
                         {row.ivRank}
                       </span>
                     </td>
                     <td className="py-3 px-3">
                       <span
-                        className={`text-xs font-medium ${
-                          row.trendBias === 'Bullish'
-                            ? 'text-emerald-400'
-                            : row.trendBias === 'Bearish'
-                              ? 'text-rose-400'
-                              : 'text-slate-300'
-                        }`}
+                        style={{
+                          color:
+                            row.trendBias === 'Bullish'
+                              ? 'var(--status-bullish)'
+                              : row.trendBias === 'Bearish'
+                                ? 'var(--status-bearish)'
+                                : 'var(--status-neutral)',
+                        }}
+                        className="text-xs font-semibold"
                       >
                         {row.trendBias}
                       </span>
                     </td>
                     <td className="py-3 px-3">
-                      <div className="font-medium text-slate-100">{row.suggestedStrategyName}</div>
-                      <div className="text-[11px] text-slate-500">{row.signalLabel}</div>
+                      <div className="font-medium text-[var(--text-primary)]">
+                        {row.suggestedStrategyName}
+                      </div>
+                      <div className="text-[11px] text-[var(--text-secondary)]">
+                        {row.signalLabel}
+                      </div>
                     </td>
-                    <td className="py-3 px-3 text-right font-mono tabular-nums font-semibold text-slate-100">
+                    <td className="py-3 px-3 text-right font-mono tabular-nums font-semibold text-[var(--text-primary)]">
                       ${row.minInvestment.toLocaleString()}
                     </td>
                     <td className="py-3 px-3 text-right font-mono tabular-nums">
                       <span
-                        className={
-                          row.rewardRiskNumeric >= 1
-                            ? 'text-emerald-400 font-semibold'
-                            : 'text-slate-200'
-                        }
+                        style={{
+                          color:
+                            row.rewardRiskNumeric >= 1
+                              ? 'var(--status-bullish)'
+                              : 'var(--text-primary)',
+                        }}
+                        className={row.rewardRiskNumeric >= 1 ? 'font-semibold' : ''}
                       >
                         {row.riskReward}
                       </span>
                     </td>
-                    <td className="py-3 px-3 font-mono text-[11px] text-slate-300">
+                    <td className="py-3 px-3 font-mono text-[11px] text-[var(--text-secondary)]">
                       {row.entryZone}
                     </td>
-                    <td className="py-3 px-3 text-[11px]">
-                      <div className="text-rose-300 font-mono">Stop: {row.stopExit}</div>
-                      <div className="text-emerald-300 font-mono">Target: {row.targetExit}</div>
+                    <td className="py-3 px-3 text-[11px] font-mono">
+                      <div style={{ color: 'var(--status-bearish)' }}>Stop: {row.stopExit}</div>
+                      <div style={{ color: 'var(--status-bullish)' }}>Target: {row.targetExit}</div>
                     </td>
-                    <td className="py-3 px-3 text-right font-mono tabular-nums font-semibold text-slate-100">
+                    <td className="py-3 px-3 text-right font-mono tabular-nums font-semibold text-[var(--text-primary)]">
                       {row.pop}%
                     </td>
-                    <td className="py-3 px-3 text-[11px] font-mono">
+                    <td className="py-3 px-3 text-[11px] font-mono tabular-nums">
                       <span
-                        className={`font-semibold ${
-                          row.auditVerdict === 'HIGH-PROBABILITY CONFIRMED'
-                            ? 'text-emerald-400'
-                            : row.auditVerdict === 'CONDITIONAL — REVIEW CAUTIONS'
-                              ? 'text-amber-300'
-                              : 'text-rose-400'
-                        }`}
+                        style={{
+                          color:
+                            row.auditVerdict === 'HIGH-PROBABILITY CONFIRMED'
+                              ? 'var(--status-bullish)'
+                              : row.auditVerdict === 'CONDITIONAL — REVIEW CAUTIONS'
+                                ? 'var(--status-volatile)'
+                                : 'var(--status-bearish)',
+                        }}
+                        className="font-semibold"
                       >
                         {row.auditScore}{' '}
                         {row.auditVerdict === 'HIGH-PROBABILITY CONFIRMED'
@@ -329,10 +372,10 @@ export const SignalScanner: React.FC<SignalScannerProps> = ({ onLoadSetup }) => 
                           type="button"
                           onClick={() => handleCopyTicket(row)}
                           title="Copy verified trade ticket"
-                          className="inline-flex items-center gap-1 px-2 py-1.5 text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1 px-2 py-1.5 text-xs font-medium rounded-lg vesper-btn-outline whitespace-nowrap shrink-0"
                         >
                           {copiedSymbol === row.symbol ? (
-                            <Check className="w-3.5 h-3.5 text-emerald-400" />
+                            <Check style={{ color: 'var(--status-bullish)' }} className="w-3.5 h-3.5" />
                           ) : (
                             <Copy className="w-3.5 h-3.5" />
                           )}
@@ -341,7 +384,7 @@ export const SignalScanner: React.FC<SignalScannerProps> = ({ onLoadSetup }) => 
                         <button
                           type="button"
                           onClick={() => onLoadSetup(row.symbol, row.suggestedStrategyId)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-blue-300 hover:text-white bg-blue-600/15 hover:bg-blue-600 border border-blue-500/30 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-lg vesper-btn-inspect whitespace-nowrap shrink-0"
                         >
                           Inspect
                           <ArrowUpRight className="w-3.5 h-3.5" />
