@@ -1,0 +1,6 @@
+{
+  "name": "StrataFlow — Options Mechanics & AI Signal Terminal",
+  "description": "Stock options analytics, visual payoff and loss anatomy mapping, options chains, and AI-driven sentiment and automated trading signals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
